@@ -15,19 +15,19 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>年金、何歳から？｜年金の繰り下げ・繰上げ損益分岐を2つの質問で1分シミュレーション（無料）</title>
-<meta name="description" content="年金月額の目安と受給開始年齢（60〜75歳）の2つに答えるだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐年齢がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
+<meta name="description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）の2つに答えるだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐年齢がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/nenkin-kuriage/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="年金、何歳から？｜年金の繰り下げ・繰上げ損益分岐を2つの質問で1分シミュレーション（無料）">
-<meta property="og:description" content="年金月額の目安と受給開始年齢（60〜75歳）の2つに答えるだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐年齢がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
+<meta property="og:description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）の2つに答えるだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐年齢がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
 <meta property="og:image" content="https://showcase.p1st.app/og/nenkin-kuriage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="年金、何歳から？｜年金の繰り下げ・繰上げ損益分岐を2つの質問で1分シミュレーション（無料）">
-<meta name="twitter:description" content="年金月額の目安と受給開始年齢（60〜75歳）の2つに答えるだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐年齢がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
+<meta name="twitter:description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）の2つに答えるだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐年齢がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/nenkin-kuriage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,6 +230,15 @@
   .survey-thanks{font-weight:700;color:var(--violet-dark);font-size:17px}
   .choices.ages{grid-template-columns:1fr 1fr}
   @media (max-width:820px){.choices.ages span{padding:13px 2px;font-size:15px}}
+  .scope-note{font-size:14px;color:var(--soft);background:var(--violet-tint);border-radius:10px;padding:10px 14px;margin-bottom:18px;line-height:1.7}
+  .paid-box{margin-top:26px;background:var(--mint-tint);border:2px solid var(--mint);border-radius:14px;padding:16px 18px}
+  .paid-box h4{font-size:17px;margin-bottom:8px;color:var(--violet-dark)}
+  .paid-box ul{list-style:none;font-size:15px;line-height:1.75}
+  .paid-box li{padding-left:1em;text-indent:-1em;margin-bottom:4px}
+  .paid-box li::before{content:"・"}
+  .r-cmp th.sel,.r-cmp td.sel{box-shadow:inset 0 -2px 0 var(--violet)}
+  .r-cmp td.sel:not(.win){background:var(--violet-tint)}
+  .choices.ages3{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
@@ -258,7 +267,7 @@
         <div class="top">シミュレーション結果<small>回答にもとづいて表示（例）</small></div>
         <div class="row"><b>1. 増減率</b>繰り下げは1か月ごとに +0.7%（最大 +84%）、繰上げは −0.4%</div>
         <div class="row"><b>2. 受給開始後の月額</b>月額 × （1 ± 増減率）</div>
-        <div class="row"><b>3. 損益分岐年齢</b><span class="tag">70歳開始：約81歳11か月</span></div>
+        <div class="row"><b>3. 損益分岐年齢</b><span class="tag">75歳開始：約86歳11か月</span></div>
         <div class="row"><b>4. 累計受給額の比較</b>65歳受給と、年齢ごとに比べられます。</div>
       </div>
       <p class="caption">結果のイメージです。実際は回答によって変わります。</p>
@@ -273,7 +282,7 @@
     <div class="scenes">
       <div class="scene"><p class="q">繰り下げると、いくら増えるのか</p><p>「最大84%増える」と聞いても、自分の年金だと月いくらになるのかが分からない。</p></div>
       <div class="scene"><p class="q">何歳まで生きれば得なのか</p><p>増えても、受け取り始めが遅くなる。結局どの年齢で元がとれるのか知りたい。</p></div>
-      <div class="scene"><p class="q">早くもらう手もあるのでは</p><p>60・62・64歳からの繰上げ受給とも比べて、自分に合うタイミングを考えたい。</p></div>
+      <div class="scene"><p class="q">早くもらう手もあるのでは</p><p>60歳からの繰上げ受給とも比べて、自分に合うタイミングを考えたい。</p></div>
     </div>
   </div>
 </section>
@@ -287,26 +296,21 @@
       <form id="check-form">
         <div class="field">
           <label id="q-q_pension-l">Q1　65歳時点の年金月額の目安は？（ねんきん定期便などの金額）</label>
-          <div class="choices two" role="radiogroup" aria-labelledby="q-q_pension-l">
+          <div class="choices" role="radiogroup" aria-labelledby="q-q_pension-l">
             <label><input type="radio" name="q_pension" value="月8万円（年96万円）" required><span>月8万円（年96万円）</span></label>
             <label><input type="radio" name="q_pension" value="月12万円（年144万円）"><span>月12万円（年144万円）</span></label>
-            <label><input type="radio" name="q_pension" value="月16万円（年192万円）"><span>月16万円（年192万円）</span></label>
-            <label><input type="radio" name="q_pension" value="月20万円以上（年240万円〜）"><span>月20万円以上（年240万円〜）</span></label>
+            <label><input type="radio" name="q_pension" value="月16万円以上（年192万円〜）"><span>月16万円以上（年192万円〜）</span></label>
           </div>
         </div>
         <div class="field">
-          <label id="q-q_age-l">Q2　希望する受給開始年齢は？（60〜64歳は繰上げ、66歳〜は繰り下げ）</label>
-          <div class="choices ages" role="radiogroup" aria-labelledby="q-q_age-l">
+          <label id="q-q_age-l">Q2　希望する受給開始年齢は？（60歳は繰上げ、65歳は標準、75歳は繰り下げ）</label>
+          <div class="choices ages3" role="radiogroup" aria-labelledby="q-q_age-l">
             <label><input type="radio" name="q_age" value="60歳" required><span>60歳</span></label>
-            <label><input type="radio" name="q_age" value="62歳"><span>62歳</span></label>
-            <label><input type="radio" name="q_age" value="64歳"><span>64歳</span></label>
-            <label><input type="radio" name="q_age" value="66歳"><span>66歳</span></label>
-            <label><input type="radio" name="q_age" value="68歳"><span>68歳</span></label>
-            <label><input type="radio" name="q_age" value="70歳"><span>70歳</span></label>
-            <label><input type="radio" name="q_age" value="72歳"><span>72歳</span></label>
-            <label><input type="radio" name="q_age" value="75歳（最大増額 +84%）"><span>75歳（最大増額 +84%）</span></label>
+            <label><input type="radio" name="q_age" value="65歳"><span>65歳</span></label>
+            <label><input type="radio" name="q_age" value="75歳"><span>75歳</span></label>
           </div>
         </div>
+        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの試算や、選択肢にない細かい金額・年齢でのシミュレーション、生年月日・決める時期に合わせた個別設計・定期通知・結果保存は、有料版（開発中）でご利用いただく予定です。</p>
         <button type="submit" class="btn">診断結果を見る</button>
         <p class="form-note">メールアドレスは不要です。回答はこの画面の中だけで使います。</p>
       </form>
@@ -321,10 +325,20 @@
         <div id="r-table"></div>
         <p class="r-assume" id="r-assume"></p>
 
+        <div class="paid-box">
+          <h4>有料版（開発中）でできること</h4>
+          <ul>
+            <li><b>税・社会保険料を引いた手取り試算：</b>税金・社会保険料を差し引いた、手取りベースの目安を試算</li>
+            <li><b>細かい条件でのシミュレーション：</b>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</li>
+            <li><b>生年月日・決める時期に合わせた個別化＆定期通知：</b>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</li>
+            <li><b>シミュレーション結果の保存：</b>試算結果を保存して、いつでも見返せる</li>
+          </ul>
+        </div>
+
         <div class="optin">
           <div id="optin-step1">
-            <h4>今回の試算結果（60歳〜85歳の年齢別・累積受給額比較表）をメールで保存しませんか？</h4>
-            <p class="optin-sub">入力いただいた条件での損益分岐年齢と、受給開始年齢ごとの累積受給額シミュレーション表をメールでお送りします。ご家族との相談や後からの見直し用にご活用ください（無料・10秒で完了）。</p>
+            <h4>決める時期に合わせた定期通知や、有料版（開発中）の案内をメールで受け取りませんか？</h4>
+            <p class="optin-sub">受給開始年齢を決める時期に合わせたリマインドや、手取り試算・細かい条件でのシミュレーション・結果保存ができる有料版（開発中）のリリース案内・優先連絡を、メールでお送りします。ご家族との相談や、後からの見直しにもご活用ください。</p>
             <form id="optin-form" action="https://formspree.io/f/xwlldlkb" method="POST">
               <input type="hidden" name="service" value="年金、何歳から？">
               <input type="hidden" name="source" id="source" value="direct">
@@ -335,22 +349,23 @@
                 <label for="email">メールアドレス</label>
                 <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
               </div>
-              <button type="submit" class="btn">自分の試算結果をメールで受け取る（無料）</button>
-              <p class="opt-note">登録は無料です。試算結果のお届けと関連のご案内以外にメールは使いません。</p>
+              <button type="submit" class="btn">案内・優先連絡をメールで受け取る（無料）</button>
+              <p class="opt-note">登録は無料です。有料版のご案内と関連のご連絡以外にメールは使いません。いつでも解除できます。</p>
             </form>
           </div>
 
           <div id="step2" hidden>
-            <h4>送信を受け付けました！ご入力いただいたメールアドレス宛に試算結果をお送りします。</h4>
+            <h4>送信を受け付けました！有料版（開発中）の準備が進んだ際や、受給開始年齢を決める時期に合わせたご案内を、ご入力いただいたメールアドレス宛にお送りします。</h4>
             <div id="survey">
               <p class="survey-q">【10秒アンケート】現在、より詳しい「精密シミュレーション有料版」を開発中です。もしリリースされたら、どの機能を使ってみたいですか？（複数選択できます）</p>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>【手取り＆夫婦合算版】980円（単発）</b><span>税金・社会保険料を引いた「本当の手取り額」と、配偶者の加給年金・振替加算を含めた世帯合算の損益分岐を算出</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>【老後資金・貯蓄寿命連動版】1,480円（単発）</b><span>70歳まで繰り下げた場合、「65〜69歳の空白の5年間」で現在の貯蓄がいくら減り、何歳まで持つかを連動試算</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>【働きながら受給・手続きロードマップ版】1,980円（単発）</b><span>60歳以降も働く場合の在職老齢年金の減額試算＋あなたの生年月日専用の「いつ・どこへ・何を出せばいいか」手続き一覧表</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>税・社会保険料を引いた手取り試算</b><span>税金・社会保険料を差し引いた、手取りベースの目安を試算</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>細かい条件でのシミュレーション</b><span>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>生年月日・決める時期に合わせた個別化＆定期通知</b><span>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>シミュレーション結果の保存</b><span>試算結果を保存して、いつでも見返せる</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料版は不要）</b></span></label>
               <button type="button" class="btn" id="survey-submit" disabled>この内容で回答する</button>
             </div>
-            <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！選ばれたプランがリリースされた際は優先的にご案内いたします。</p>
+            <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！選ばれた機能がリリースされた際は優先的にご案内いたします。</p>
           </div>
         </div>
       </div>
