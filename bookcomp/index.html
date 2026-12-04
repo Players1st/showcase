@@ -15,19 +15,19 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>BookComp | 好きな作家の「持ってたっけ？」を、なくす。</title>
-<meta name="description" content="作家を検索して、持っている・読んだ作品にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。月額¥300。">
+<meta name="description" content="東野圭吾の作品一覧で、持っている本にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。無料・登録不要で使えます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/bookcomp/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="BookComp | 好きな作家の「持ってたっけ？」を、なくす。">
-<meta property="og:description" content="作家を検索して、持っている・読んだ作品にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。">
+<meta property="og:description" content="東野圭吾の作品一覧で、持っている本にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。無料・登録不要で使えます。">
 <meta property="og:image" content="https://showcase.p1st.app/og/bookcomp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BookComp | 好きな作家の「持ってたっけ？」を、なくす。">
-<meta name="twitter:description" content="作家を検索して、持っている・読んだ作品にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。">
+<meta name="twitter:description" content="東野圭吾の作品一覧で、持っている本にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。無料・登録不要で使えます。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/bookcomp.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
@@ -335,6 +335,7 @@
   .form-status{ margin-top: 14px; font-size: 13.5px; display: none; }
   .form-status.ok{ color: #2E7D4F; }
   .form-status.err{ color: #B23A3A; }
+  .signup .cta-btn{ margin-top: 8px; }
   .signup-note{ margin-top: 18px; font-size: 12.5px; color: var(--ink-soft); }
 
   footer{
@@ -394,9 +395,9 @@
     </svg>
     <div class="kicker"><span class="dot"></span>BookComp<span class="yomi">（ブックコンプ）</span></div>
     <h1>好きな作家の<br>「持ってたっけ？」を、<br>なくす。</h1>
-    <p class="hero-sub">作家を検索して、持っている・読んだ作品にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。</p>
-    <a href="#signup" class="cta-btn">¥300/月で事前登録する</a>
-    <p class="cta-note">料金は月額¥300です。</p>
+    <p class="hero-sub">作品一覧で、持っている本にチェックを入れるだけ。書店の店頭でも、その場ですぐ確認できます。</p>
+    <a href="app/" class="cta-btn js-open-app">無料で使ってみる</a>
+    <p class="cta-note">無料・登録不要。いまは東野圭吾の作品に対応しています。</p>
   </div>
 </section>
 
@@ -438,7 +439,7 @@
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9 L7 14 L16 4" stroke="#4A3428" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <h3>入力はチェックだけ</h3>
-        <p>人気作家の既刊データは用意済み。検索してチェックするだけです。</p>
+        <p>東野圭吾の既刊データは用意済み。一覧からチェックするだけです。</p>
       </div>
       <div class="feature-card">
         <div class="icon">
@@ -451,8 +452,8 @@
         <div class="icon">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#4A3428" stroke-width="2"/></svg>
         </div>
-        <h3>月額¥300で使える</h3>
-        <p>作家の検索・チェック・その場の照合まで、すべての機能を月額¥300で使えます。</p>
+        <h3>無料・登録なしで使える</h3>
+        <p>アカウント登録は不要です。所持状況は、お使いのブラウザの中に保存されます。</p>
       </div>
     </div>
   </div>
@@ -464,7 +465,7 @@
     <div class="book-card">
       <div class="book-card-head">
         <span class="author">東野圭吾</span>
-        <span class="count">既読 24 / 既刊 98</span>
+        <span class="count">所持 24 / 既刊 98</span>
       </div>
       <div class="book-row">
         <span class="chk done">✓</span>
@@ -495,15 +496,15 @@
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-body">
-          <h3>好きな作家を検索する</h3>
-          <p>人気作家の既刊データはあらかじめ用意されているので、検索するだけで一覧が表示されます。</p>
+          <h3>作品一覧を開く</h3>
+          <p>既刊データはあらかじめ用意されています。シリーズ順・出版社順・刊行順に並べ替えたり、書名やシリーズで検索したりできます。</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-body">
           <h3>持っている本にチェックを入れる</h3>
-          <p>読んだ・持っている作品にチェックするだけ。未所持の作品がひと目でわかります。</p>
+          <p>持っている作品にチェックするだけ。未所持の作品がひと目でわかります。</p>
         </div>
       </div>
       <div class="step">
@@ -520,8 +521,8 @@
 <section class="note">
   <div class="wrap">
     <div class="note-card">
-      <h3>まずは人気作家から</h3>
-      <p>現在ご用意しているのは、人気作家を中心とした既刊データです。お好きな作家が見つからない場合は、順次追加していく予定です。ご要望があれば、ぜひお聞かせください。</p>
+      <h3>まずは東野圭吾作品から</h3>
+      <p>現在は、東野圭吾の作品に対応しています。ほかの作家は、順次追加していく予定です。所持状況はお使いのブラウザの中にだけ保存されるため、別の端末やブラウザとは共有されません。</p>
     </div>
     <div class="note-card" style="margin-top:16px;">
       <h3>漫画をお探しの方へ</h3>
@@ -536,10 +537,10 @@
     <div class="pz-grid">
       <div class="pz-card main">
         <div class="pz-name">BookComp</div>
-        <div class="pz-amount">¥300 <span>/ 月</span></div>
+        <div class="pz-amount">無料 <span>登録不要</span></div>
         <ul class="pz-list">
-          <li>作家の検索と、既刊の一覧</li>
-          <li>持っている・読んだ作品のチェック</li>
+          <li>作品一覧の表示と、書名・シリーズでの検索</li>
+          <li>持っている作品のチェック</li>
           <li>書店やスマホでの、その場の照合</li>
         </ul>
       </div>
@@ -547,30 +548,12 @@
   </div>
 </section>
 
-<section class="signup" id="signup">
+<section class="signup" id="start">
   <div class="wrap">
-    <h2>事前登録で、リリース時にご案内します</h2>
-    <p>月額¥300。好きな作家を登録して、既刊の管理をはじめましょう。</p>
-
-    <form id="signup-form" class="signup-form" action="https://formspree.io/f/maenwdke" method="POST">
-      <div class="field">
-        <label for="name">お名前</label>
-        <input type="text" id="name" name="name" required autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="email">メールアドレス</label>
-        <input type="email" id="email" name="email" required autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="author">好きな作家（複数可）</label>
-        <input type="text" id="author" name="author" placeholder="例：東野圭吾、村上春樹" autocomplete="off">
-      </div>
-      <input type="hidden" name="price_shown" value="BookComp ¥300/月">
-      <input type="hidden" name="source" id="sourceField">
-      <button type="submit" class="submit-btn">¥300/月で事前登録する</button>
-      <p class="form-status" id="form-status"></p>
-    </form>
-    <p class="signup-note">ご登録いただいた情報は、サービスのご案内以外の目的には使用しません。</p>
+    <h2>さっそく使ってみる</h2>
+    <p>無料・登録不要です。スマホのブラウザで開いてホーム画面に追加しておくと、書店ですぐに開けます。</p>
+    <a href="app/" class="cta-btn js-open-app">BookCompを使ってみる（無料）</a>
+    <p class="signup-note">所持状況は、お使いのブラウザの中にだけ保存されます。</p>
   </div>
 </section>
 
@@ -588,58 +571,12 @@
 </footer>
 
 <script>
-  (function(){
-    // 流入元：utm_source → referrer のホスト名 → "direct"
-    function getTrafficSource(){
-      var params = new URLSearchParams(window.location.search);
-      var utmSource = params.get('utm_source');
-      if (utmSource) return utmSource;
-      if (document.referrer) {
-        try { return new URL(document.referrer).hostname; } catch(e) { return 'direct'; }
-      }
-      return 'direct';
-    }
-
-    var form = document.getElementById('signup-form');
-    var status = document.getElementById('form-status');
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      document.getElementById('sourceField').value = getTrafficSource();
-      var endpoint = form.getAttribute('action');
-      if(!endpoint || endpoint.indexOf('YOUR_FORM_ID') !== -1){
-        status.textContent = 'フォーム送信先が未設定です（管理者向け：Formspree等のURLをaction属性に設定してください）';
-        status.className = 'form-status err';
-        status.style.display = 'block';
-        return;
-      }
-      var btn = form.querySelector('.submit-btn');
-      btn.disabled = true;
-      btn.textContent = '送信中…';
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      }).then(function(res){
-        if(res.ok){
-          status.textContent = '登録ありがとうございます。追ってご案内します。';
-          status.className = 'form-status ok';
-          form.reset();
-          gtag('event', 'generate_lead', { 'service_name': 'bookcomp' });
-        } else {
-          status.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
-          status.className = 'form-status err';
-        }
-        status.style.display = 'block';
-      }).catch(function(){
-        status.textContent = '送信に失敗しました。通信環境をご確認ください。';
-        status.className = 'form-status err';
-        status.style.display = 'block';
-      }).finally(function(){
-        btn.disabled = false;
-        btn.textContent = '¥300/月で事前登録する';
-      });
+  // MVP（app/）へのリンクのクリックを計測する
+  document.querySelectorAll('.js-open-app').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (typeof window.gtag === 'function') window.gtag('event', 'open_app', { service_name: 'bookcomp', link_location: a.closest('.hero') ? 'hero' : 'bottom' });
     });
-  })();
+  });
 </script>
 
 </body>
