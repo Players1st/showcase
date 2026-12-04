@@ -278,6 +278,12 @@
 <priority>0.8</priority>
 </url>
 <url>
+<loc>https://showcase.p1st.app/bookcomp/app/</loc>
+<lastmod>2026-12-04</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
 <loc>https://showcase.p1st.app/kanzume/</loc>
 <lastmod>2026-09-16</lastmod>
 <changefreq>monthly</changefreq>
