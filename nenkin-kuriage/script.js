@@ -9,7 +9,7 @@
   // Q2の3択：受給開始年齢と増減率（60歳は繰上げ、65歳は標準、75歳は繰り下げ）
   var STARTS = [60, 65, 75];
   function rateOf(start) { return start < 65 ? -(65 - start) * 12 * EARLY : (start - 65) * 12 * DEFER; }
-  var AGES = [60, 65, 70, 75, 80, 85];
+  var AGES = [60, 65, 70, 75, 80, 85, 90];
 
   var form = document.getElementById('check-form');
   var optin = document.getElementById('optin-form');
