@@ -1,5 +1,5 @@
 // 次案件ナビ：4問の入力から、案件選別デッドライン・ルート戦略・希望条件スペックシートを作り、
-// メール保存（STEP 1）と有料サポート機能のニーズ調査（STEP 2）を受け付ける
+// 有料サービス案内のメール登録（STEP 1）と有料機能のニーズ調査（STEP 2）を受け付ける
 (function () {
   'use strict';
 
@@ -24,6 +24,21 @@
     'すぐ終了する短期・スポット案件': '想定の契約期間と、更新の実績を面談の前に確認する。',
     '無茶な仕様変更・連絡が雑な顧客': '開発の進め方、仕様を決める人、連絡手段を事前に聞く。',
     '面談回数が多い・決定が遅い案件': '面談の回数と合否が出るまでの日数を先に確認し、多い案件は後回しにする。'
+  };
+
+  var ROLE_TIPS = {
+    'フロントエンド': '面談前に、使うフレームワークとバージョン、デザイン・API側との分担を確認する。',
+    'バックエンド': '面談前に、言語と構成、設計から任されるか、障害・夜間対応の有無を確認する。',
+    'モバイル': '面談前に、iOS / Android の担当範囲、ネイティブかクロスプラットフォームか、リリース時期を確認する。',
+    'AWS / インフラ': '面談前に、構築と運用の割合、夜間・休日の呼び出し当番の有無を確認する。',
+    'PM / PdM': '面談前に、決裁できる範囲、開発体制の人数、炎上の引き継ぎかどうかを確認する。',
+    'データ / AI': '面談前に、使えるデータがそろっているか、分析と基盤づくりのどちらが中心かを確認する。',
+    'その他': '面談前に、担当範囲と成果物、誰と進めるかを確認する。'
+  };
+  var STYLE_TIPS = {
+    'フルリモート必須': '「フルリモート」は、出社の頻度がゼロかを案件ごとに確認する。初日の出社や機材の受け取りも聞いておく。',
+    '週1〜2出社可': '出社の曜日と勤務地、繁忙期に出社が増えないかを確認する。',
+    '出社可': '出社できることを伝えて候補を広げる。勤務地と通勤時間の上限は先に決めておく。'
   };
 
   var form = document.getElementById('checkForm');
@@ -56,8 +71,27 @@
       endDate.hidden = !byDate;
       endDate.required = byDate;
     }
-    if (e.target.name === 'ng' && e.target.checked) document.getElementById('ngError').hidden = true;
   });
+
+  // スキルのチップ：タップで入力欄に追加し、もう一度タップで外す
+  var skillInput = document.getElementById('skill');
+  var chips = form.querySelectorAll('[data-skill]');
+  function skillList() {
+    return skillInput.value.split(/\s*[、,]\s*/).filter(Boolean);
+  }
+  function syncChips() {
+    var list = skillList();
+    Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', String(list.indexOf(c.dataset.skill) !== -1)); });
+  }
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      var list = skillList(), i = list.indexOf(c.dataset.skill);
+      if (i === -1) list.push(c.dataset.skill); else list.splice(i, 1);
+      skillInput.value = list.join('、');
+      syncChips();
+    });
+  });
+  skillInput.addEventListener('input', syncChips);
 
   function strategy(a) {
     var items = [];
@@ -65,8 +99,15 @@
     else if (a.funds === '3〜6ヶ月') items.push('優先度：① 条件の合うエージェント2社に絞る ② 知人・元の取引先に終了予定を伝える。');
     else items.push('優先度：① 知人・元の取引先などの直ルート ② エージェントは1〜2社に絞り、条件に合う提案だけ受ける。');
     items.push('最初の連絡でスペックシートを送り、「条件に合う案件のみ」「連絡はテキストで」と伝える。電話や面談は条件の確認後にする。');
-    if (a.style === 'フルリモート必須') items.push('「フルリモート」は、出社の頻度がゼロかを案件ごとに確認する。');
+    items.push('希望の最低単価は月額' + a.rate.replace('〜', '以上') + '（税抜）。提案には単価の幅・精算幅・支払いサイトを書いてもらい、下回る提案は最初に断る。' +
+      (parseInt(a.rate, 10) >= 90 ? '単価の根拠として、設計やリードなど任せられる役割も伝える。' : ''));
+    items.push(a.skill
+      ? '「' + a.skill + '」の直近の実績（担当範囲・期間・成果）を2〜3行にまとめ、スペックシートに添える。'
+      : a.role + 'の直近の実績（担当範囲・期間・成果）を2〜3行にまとめ、スペックシートに添える。');
+    items.push(ROLE_TIPS[a.role]);
+    items.push(STYLE_TIPS[a.style]);
     a.ng.forEach(function (n) { if (NG_TIPS[n]) items.push(NG_TIPS[n]); });
+    if (!a.ng.length) items.push('地雷条件が未選択のため一般的な注意点：商流、契約期間と更新の実績、仕様を決める人と連絡手段を、面談の前に確認する。');
     return items;
   }
 
@@ -119,12 +160,11 @@
     var rate = '月額' + a.rate.replace('〜', '以上').replace(/以上以上$/, '以上') + '（税抜）';
     var sheet = [
       '【案件紹介の希望条件（この条件に合致する案件のみご提案ください）】',
-      '■ メインスキル：' + a.skill + '（' + a.role + '）',
+      a.skill ? '■ メインスキル：' + a.skill + '（' + a.role + '）' : '■ 職種：' + a.role,
       '■ 希望単価：' + rate,
       '■ 稼働条件：' + a.style,
-      '■ 稼働開始時期：' + startText,
-      '■ NG条件（以下は紹介不要です）：'
-    ].concat(a.ng.map(function (n) { return '・' + n; }), ['※上記条件に合う継続性の高い案件があれば、ぜひ面談調整をお願いいたします。']).join('\n');
+      '■ 稼働開始時期：' + startText
+    ].concat(a.ng.length ? ['■ NG条件（以下は紹介不要です）：'].concat(a.ng.map(function (n) { return '・' + n; })) : [], ['※上記条件に合う継続性の高い案件があれば、ぜひ面談調整をお願いいたします。']).join('\n');
     document.getElementById('sheet').value = sheet;
 
     var result = '①厳選期限：' + d1 + '／②最終防衛ライン：' + d2 + '／交渉余裕度：' + rank;
@@ -136,13 +176,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ng = Array.prototype.map.call(form.querySelectorAll('input[name="ng"]:checked'), function (c) { return c.value; });
-    var skill = document.getElementById('skill').value.trim();
-    if (!ng.length) {
-      var err = document.getElementById('ngError');
-      err.hidden = false; err.scrollIntoView({ block: 'center' });
-      return;
-    }
-    if (!skill) { document.getElementById('skill').value = ''; form.reportValidity(); return; }
+    var skill = skillInput.value.trim();
     render({ role: val('role'), skill: skill, rate: val('rate'), style: val('style'),
       endType: val('end_type'), endDate: endDate.value, funds: val('funds'), ng: ng });
     form.hidden = true;
@@ -180,7 +214,7 @@
     document.getElementById('sourceField').value = src;
   })();
 
-  // STEP 1：メール保存。form_start / form_submit は lp-events.js が送る
+  // STEP 1：有料サービス案内のメール登録。form_start / form_submit は lp-events.js が送る
   mailForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = mailForm.querySelector('button'), label = btn.textContent;
