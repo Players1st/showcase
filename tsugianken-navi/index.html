@@ -163,6 +163,8 @@
   fieldset{border:0;min-width:0}
   legend.legend{padding:0}
   .skill-l{margin-top:14px}
+  .paid-list{margin-bottom:12px}
+  .paid-list li{font-size:14.5px;margin-top:4px;font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chips button{cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ink);background:#fff;border:1px dashed #A9ACC8;border-radius:999px;padding:5px 12px}
   .chips button[aria-pressed="true"]{background:var(--accent-soft);border:1px solid var(--accent);font-weight:700}
@@ -343,8 +345,14 @@
 
         <div class="step">
           <div id="step1">
-            <h3>有料サービスでは、より使いたくなる機能を提供します</h3>
-            <p>希望される方は、メールアドレスをご登録ください。順次ご案内します（いつでも解除できます）。</p>
+            <h3>有料サポートで、次の案件探しの手間と不安を減らします</h3>
+            <ul class="list paid-list">
+              <li>希望条件に合う、継続性の高い厳選案件の案内</li>
+              <li>複数社とのやり取り・条件すり合わせの手間を軽減</li>
+              <li>提案された案件の地雷・継続性リスクを事前にチェック</li>
+              <li>知人紹介・直案件向けの1枚ポートフォリオと声かけの整理</li>
+            </ul>
+            <p>ご希望の方はメールアドレスをご登録ください。順次ご案内します（いつでも解除できます）。</p>
             <form id="mailForm" action="https://formspree.io/f/mwlllpdl" method="POST">
               <input type="hidden" name="service" value="tsugianken-navi">
               <input type="hidden" name="source" id="sourceField" value="direct">
@@ -357,18 +365,18 @@
               <input type="hidden" name="deadline_result" id="h-result">
               <label class="l" for="email">メールアドレス</label>
               <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
-              <button type="submit" class="btn-primary" style="margin-top:14px">メールで案内を受け取る（無料登録）</button>
+              <button type="submit" class="btn-primary" style="margin-top:14px">有料サポートの案内を受け取る（無料登録）</button>
               <span class="form-note">案件の紹介や獲得を保証するものではありません。</span>
             </form>
           </div>
           <div id="step2" hidden>
-            <h3>ご登録ありがとうございます！有料サービスの機能を順次ご案内します。</h3>
+            <h3>ご登録ありがとうございます！有料サポートは順次ご案内します。</h3>
             <form id="surveyForm">
-              <p class="survey-q">有料サービスで「これがあればお金を払ってでも使いたい」と思う機能を、1つだけ教えてください。</p>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_1"><span>AI案件自動スカウト＆地雷フィルタリング代行（月額 1,980円）— 希望条件に合う継続性の高い厳選案件だけを週1回メールでお届け</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_2"><span>エージェント一括打診・条件すり合わせ代行（買い切り 2,980円）— 複数社への同じ説明・面談日程調整の面倒なやり取りを代行</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_3"><span>求人票・契約書の「地雷＆継続性」AIリスク診断（月額 980円）— 提案された案件がハズレ顧客・短期終了でないか事前判定</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_4"><span>エンド直・知人紹介用「1枚ポートフォリオ＆声かけセット」作成（買い切り 1,480円）— エージェントを介さず優良顧客と直接繋がる仕組み構築</span></label>
+              <p class="survey-q">次の有料サポートのうち、「これがあればお金を払ってでも使いたい」と思うものを1つだけ教えてください。</p>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_1"><span>厳選案件の案内（月額 1,980円）— 希望条件に合う継続性の高い厳選案件だけを週1回メールでお届け</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_2"><span>やり取り・条件すり合わせの手間軽減（買い切り 2,980円）— 複数社への同じ説明・面談日程調整の面倒なやり取りを代行</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_3"><span>地雷・継続性リスクの事前チェック（月額 980円）— 提案された案件がハズレ顧客・短期終了でないか事前判定</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_4"><span>知人紹介・直案件向けの整理（買い切り 1,480円）— エージェントを介さず優良顧客と直接繋がる仕組み構築</span></label>
               <label class="ans"><input type="radio" name="answer_id" value="none"><span>今の無料診断（条件整理シート）だけで十分（有料サービスは不要）</span></label>
               <button type="submit" class="btn-primary" id="surveyBtn" disabled>回答を送信する</button>
             </form>
