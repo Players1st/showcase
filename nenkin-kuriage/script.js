@@ -1,4 +1,4 @@
-// 年金、何歳から？：2問（代表的な3択）の回答から60歳・65歳・75歳の月額と損益分岐年齢を表示し、有料版（開発中）の案内・優先連絡のメール登録（Formspree）と、有料機能のニーズ調査を受け付ける
+// 年金、何歳から？：2問（代表的な3択）の回答から60歳・65歳・75歳の月額と損益分岐年齢を表示し、有料サービス案内のメール登録（Formspree）と、有料機能のニーズ調査を受け付ける
 (function () {
   'use strict';
 
@@ -9,7 +9,7 @@
   // Q2の3択：受給開始年齢と増減率（60歳は繰上げ、65歳は標準、75歳は繰り下げ）
   var STARTS = [60, 65, 75];
   function rateOf(start) { return start < 65 ? -(65 - start) * 12 * EARLY : (start - 65) * 12 * DEFER; }
-  var AGES = [60, 65, 70, 75, 80, 85];
+  var AGES = [60, 65, 70, 75, 80, 85, 90];
 
   var form = document.getElementById('check-form');
   var optin = document.getElementById('optin-form');
@@ -137,7 +137,7 @@
     document.getElementById('source').value = src;
   })();
 
-  // STEP 1：試算結果のメール受け取り → 成功したら STEP 2（有料版ニーズ調査）に切り替える
+  // STEP 1：有料サービス案内のメール登録 → 成功したら STEP 2（有料サービスのニーズ調査）に切り替える
   optin.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = optin.querySelector('button');
@@ -167,7 +167,7 @@
     plan_2: '細かい条件でのシミュレーション：無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算',
     plan_3: '生年月日・決める時期に合わせた個別化＆定期通知：生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知',
     plan_4: 'シミュレーション結果の保存：試算結果を保存して、いつでも見返せる',
-    none: '今の無料シミュレーションだけで十分（有料版は不要）'
+    none: '今の無料シミュレーションだけで十分（有料サービスは不要）'
   };
 
 

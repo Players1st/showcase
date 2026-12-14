@@ -239,6 +239,13 @@
   .r-cmp th.sel,.r-cmp td.sel{box-shadow:inset 0 -2px 0 var(--violet)}
   .r-cmp td.sel:not(.win){background:var(--violet-tint)}
   .choices.ages3{grid-template-columns:repeat(3,1fr)}
+  .to-mail{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;text-align:center;font-weight:900;font-size:16px;line-height:1.5;text-decoration:none;color:var(--violet-dark);background:#fff;border:2px solid var(--violet);border-radius:12px;padding:10px 14px;margin:0 0 22px}
+  .to-mail:hover{background:var(--violet-tint)}
+  .r-guide{font-size:14px;color:var(--soft);line-height:1.8;margin:6px 0 8px}
+  .r-guide .key{display:inline-block;padding:0 6px;font-weight:700;color:var(--ink)}
+  .r-guide .key.win{background:var(--mint-tint);border-radius:4px}
+  .r-guide .key.sel{box-shadow:inset 0 -2px 0 var(--violet)}
+  #optin-step1{scroll-margin-top:16px}
 </style>
 </head>
 <body>
@@ -310,7 +317,7 @@
             <label><input type="radio" name="q_age" value="75歳"><span>75歳</span></label>
           </div>
         </div>
-        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの試算や、選択肢にない細かい金額・年齢でのシミュレーション、生年月日・決める時期に合わせた個別設計・定期通知・結果保存は、有料版（開発中）でご利用いただく予定です。</p>
+        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの試算や、選択肢にない細かい金額・年齢でのシミュレーション、生年月日・決める時期に合わせた個別設計・定期通知・結果保存は、有料サービスで順次ご案内します。</p>
         <button type="submit" class="btn">診断結果を見る</button>
         <p class="form-note">メールアドレスは不要です。回答はこの画面の中だけで使います。</p>
       </form>
@@ -321,24 +328,16 @@
           <p id="r-msg"></p>
         </div>
         <ul class="r-rows" id="r-rows"></ul>
+        <a class="to-mail" href="#optin-step1">有料サービスの案内を受け取る（無料登録）<span aria-hidden="true">↓</span></a>
         <h4>累計受給額の比べ方（税・社会保険料を引く前）</h4>
+        <p class="r-guide">気になる年齢の行を横に見比べてください。<span class="key win">色付き</span>はその年齢時点で受給総額がいちばん多い受け取り方、<span class="key sel">下線</span>は選んだ受給開始年齢の列です。</p>
         <div id="r-table"></div>
         <p class="r-assume" id="r-assume"></p>
 
-        <div class="paid-box">
-          <h4>有料版（開発中）でできること</h4>
-          <ul>
-            <li><b>税・社会保険料を引いた手取り試算：</b>税金・社会保険料を差し引いた、手取りベースの目安を試算</li>
-            <li><b>細かい条件でのシミュレーション：</b>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</li>
-            <li><b>生年月日・決める時期に合わせた個別化＆定期通知：</b>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</li>
-            <li><b>シミュレーション結果の保存：</b>試算結果を保存して、いつでも見返せる</li>
-          </ul>
-        </div>
-
         <div class="optin">
           <div id="optin-step1">
-            <h4>決める時期に合わせた定期通知や、有料版（開発中）の案内をメールで受け取りませんか？</h4>
-            <p class="optin-sub">受給開始年齢を決める時期に合わせたリマインドや、手取り試算・細かい条件でのシミュレーション・結果保存ができる有料版（開発中）のリリース案内・優先連絡を、メールでお送りします。ご家族との相談や、後からの見直しにもご活用ください。</p>
+            <h4>有料サービスでは、もっと使いたくなる機能をご用意します</h4>
+            <p class="optin-sub">手取りでの試算や、細かい条件でのシミュレーション、決める時期に合わせた通知などをお届けします。メールアドレスをご登録ください。順次ご案内します。</p>
             <form id="optin-form" action="https://formspree.io/f/xwlldlkb" method="POST">
               <input type="hidden" name="service" value="年金、何歳から？">
               <input type="hidden" name="source" id="source" value="direct">
@@ -349,24 +348,33 @@
                 <label for="email">メールアドレス</label>
                 <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
               </div>
-              <button type="submit" class="btn">案内・優先連絡をメールで受け取る（無料）</button>
-              <p class="opt-note">登録は無料です。有料版のご案内と関連のご連絡以外にメールは使いません。いつでも解除できます。</p>
+              <button type="submit" class="btn">メールで案内を受け取る（無料登録）</button>
+              <p class="opt-note">登録は無料です。サービスのご案内以外にメールは使いません。いつでも解除できます。</p>
             </form>
           </div>
 
           <div id="step2" hidden>
-            <h4>送信を受け付けました！有料版（開発中）の準備が進んだ際や、受給開始年齢を決める時期に合わせたご案内を、ご入力いただいたメールアドレス宛にお送りします。</h4>
+            <h4>ご登録ありがとうございます！有料サービスの機能は、ご入力いただいたメールアドレス宛に順次ご案内します。</h4>
             <div id="survey">
-              <p class="survey-q">【10秒アンケート】現在、より詳しい「精密シミュレーション有料版」を開発中です。もしリリースされたら、どの機能を使ってみたいですか？（複数選択できます）</p>
+              <p class="survey-q">【10秒アンケート】有料サービスで、どの機能を使ってみたいですか？（複数選択できます）</p>
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>税・社会保険料を引いた手取り試算</b><span>税金・社会保険料を差し引いた、手取りベースの目安を試算</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>細かい条件でのシミュレーション</b><span>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>生年月日・決める時期に合わせた個別化＆定期通知</b><span>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>シミュレーション結果の保存</b><span>試算結果を保存して、いつでも見返せる</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料版は不要）</b></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料サービスは不要）</b></span></label>
               <button type="button" class="btn" id="survey-submit" disabled>この内容で回答する</button>
             </div>
-            <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！選ばれた機能がリリースされた際は優先的にご案内いたします。</p>
+            <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！選ばれた機能は、優先してご案内します。</p>
           </div>
+        </div>
+        <div class="paid-box">
+          <h4>有料サービスで使える機能（順次ご案内）</h4>
+          <ul>
+            <li><b>税・社会保険料を引いた手取り試算：</b>税金・社会保険料を差し引いた、手取りベースの目安を試算</li>
+            <li><b>細かい条件でのシミュレーション：</b>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</li>
+            <li><b>生年月日・決める時期に合わせた個別化＆定期通知：</b>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</li>
+            <li><b>シミュレーション結果の保存：</b>試算結果を保存して、いつでも見返せる</li>
+          </ul>
         </div>
       </div>
     </div>
