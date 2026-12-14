@@ -15,19 +15,19 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>次案件ナビ｜条件を入れるだけで、案件選別の期限と希望条件スペックシートを1分で作成（無料）</title>
-<meta name="description" content="希望単価・スキル・避けたい条件を入れると、案件選別のデッドライン、案件獲得ルートの戦略、コピペで送れる希望条件スペックシートがその場で出ます（無料・1分）。フリーランスエンジニア向け。案件の紹介や獲得の保証はしません。">
+<meta name="description" content="希望単価・スキル・避けたい条件を入れると、2段階の期限、動き方と確認ポイント、コピペで送れる希望条件スペックシートがその場で出ます（無料・1分）。フリーランスエンジニア向けの準備ツールで、案件の紹介・検索サイトではありません。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/tsugianken-navi/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="次案件ナビ｜条件を入れるだけで、案件選別の期限と希望条件スペックシートを1分で作成（無料）">
-<meta property="og:description" content="希望単価・スキル・避けたい条件を入れると、案件選別のデッドライン、案件獲得ルートの戦略、コピペで送れる希望条件スペックシートがその場で出ます（無料・1分）。フリーランスエンジニア向け。案件の紹介や獲得の保証はしません。">
+<meta property="og:description" content="希望単価・スキル・避けたい条件を入れると、2段階の期限、動き方と確認ポイント、コピペで送れる希望条件スペックシートがその場で出ます（無料・1分）。フリーランスエンジニア向けの準備ツールで、案件の紹介・検索サイトではありません。">
 <meta property="og:image" content="https://showcase.p1st.app/og/tsugianken-navi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="次案件ナビ｜条件を入れるだけで、案件選別の期限と希望条件スペックシートを1分で作成（無料）">
-<meta name="twitter:description" content="希望単価・スキル・避けたい条件を入れると、案件選別のデッドライン、案件獲得ルートの戦略、コピペで送れる希望条件スペックシートがその場で出ます（無料・1分）。フリーランスエンジニア向け。案件の紹介や獲得の保証はしません。">
+<meta name="twitter:description" content="希望単価・スキル・避けたい条件を入れると、2段階の期限、動き方と確認ポイント、コピペで送れる希望条件スペックシートがその場で出ます（無料・1分）。フリーランスエンジニア向けの準備ツールで、案件の紹介・検索サイトではありません。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/tsugianken-navi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -159,12 +159,16 @@
     .nav-cta{padding:8px 10px;font-size:12px}
   }
   [hidden]{display:none!important}
-  h1 mark{white-space:normal}
   input[type=text]{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:#fff;border:1px solid #C9C5DC;border-radius:8px;padding:12px 14px}
-  .choices + input{margin-top:10px}
   fieldset{border:0;min-width:0}
   legend.legend{padding:0}
-  .req-note{font-size:13px;color:var(--warn);margin-top:6px}
+  .skill-l{margin-top:14px}
+  .paid-list{margin-bottom:12px}
+  .paid-list li{font-size:14.5px;margin-top:4px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ink);background:#fff;border:1px dashed #A9ACC8;border-radius:999px;padding:5px 12px}
+  .chips button[aria-pressed="true"]{background:var(--accent-soft);border:1px solid var(--accent);font-weight:700}
+  .chips + input{margin-top:8px}
   .result{margin-top:26px;display:grid;gap:18px;scroll-margin-top:70px}
   .block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
   .block h3{font-size:17px;line-height:1.6;margin-bottom:12px}
@@ -208,8 +212,8 @@
   <div class="container hero-grid">
     <div>
       <span class="eyebrow">フリーランスエンジニア向け｜無料の1分診断</span>
-      <h1>条件を入れるだけで、<mark>面倒なやり取りを省いて</mark>適正な案件を探し出しましょう。</h1>
-      <p class="lead">エージェントとの煩わしい電話・的外れな求人メールの選別はもう不要。希望単価・スキル・避けたい条件を入れるだけで、<strong>優良案件を引き寄せる行動戦略</strong>と、コピペで送れる<strong>「希望条件スペックシート」</strong>を1分で作成します。</p>
+      <h1><span class="nw">次の案件を</span><span class="nw">探す前に、</span><mark class="nw">条件・期限・動き方</mark><span class="nw">を1分で整理。</span></h1>
+      <p class="lead">案件の紹介・検索サイトではありません。希望条件を整理して、<strong>妥協しない期限（2段階デッドライン）</strong>、<strong>動き方・確認ポイント</strong>、コピペで送れる<strong>「希望条件スペックシート」</strong>を作る準備ツールです。</p>
       <div class="hero-cta">
         <a class="btn-primary" href="#cta">条件から診断する（無料）</a>
         <span class="hero-note">登録なしで、結果がその場で表示されます。</span>
@@ -220,8 +224,8 @@
       <div class="tl-head"><b>1分で手に入る3つ</b><span>入力した条件にもとづいて表示します</span></div>
       <div class="tl-body">
         <ul class="list">
-          <li><b>案件選別の2段階デッドライン</b>と交渉余裕度（S〜D）</li>
-          <li><b>案件獲得ルート戦略</b>（エージェント・知人・直ルートの優先度）</li>
+          <li><b>妥協しない期限（2段階デッドライン）</b>と交渉余裕度（S〜D）</li>
+          <li><b>動き方・確認ポイント</b>（声をかける順番と、面談前に確かめること）</li>
           <li><b>希望条件スペックシート</b>（LINEやメールにそのまま貼れる文面）</li>
         </ul>
       </div>
@@ -232,7 +236,8 @@
 <section>
   <div class="container">
     <div class="section-head">
-      <h2>案件探しの「やり取り」で、消耗していませんか。</h2>
+      <h2>こんなこと、ありませんか。</h2>
+      <p>案件を探し始める前に条件を整理しておくと、伝える内容と判断の期限がはっきりします。</p>
     </div>
     <div class="grid3">
       <div class="card"><span class="no">01</span><h3>同じ説明を、何度もくり返す</h3><p>担当者ごとに、スキルや希望条件を一から伝え直すことになりがちです。</p></div>
@@ -247,10 +252,10 @@
     <div class="final-cta">
       <span class="eyebrow">無料の1分診断</span>
       <h2>4つの質問で、条件と期限を整理する。</h2>
-      <p>すべて必須です。入力内容は、診断結果の作成に使います。</p>
+      <p>選ぶだけで診断できます（スキル入力と地雷条件は任意）。案件の紹介・検索はしません。</p>
         <form class="signup-form" id="checkForm">
           <fieldset>
-            <legend class="legend">Q1　職種・メインスキル</legend>
+            <legend class="legend">Q1　職種</legend>
             <div class="choices">
               <label><input type="radio" name="role" value="フロントエンド" required><span>フロントエンド</span></label>
               <label><input type="radio" name="role" value="バックエンド"><span>バックエンド</span></label>
@@ -260,7 +265,9 @@
               <label><input type="radio" name="role" value="データ / AI"><span>データ / AI</span></label>
               <label><input type="radio" name="role" value="その他"><span>その他</span></label>
             </div>
-            <input type="text" id="skill" name="skill" required maxlength="80" placeholder="例：React / TypeScript" aria-label="メインスキル">
+            <label class="l skill-l" for="skill">メインスキル<span class="opt">任意・タップで追加</span></label>
+            <div class="chips"><button type="button" data-skill="React" aria-pressed="false">React</button><button type="button" data-skill="TypeScript" aria-pressed="false">TypeScript</button><button type="button" data-skill="Java" aria-pressed="false">Java</button><button type="button" data-skill="Go" aria-pressed="false">Go</button><button type="button" data-skill="Python" aria-pressed="false">Python</button><button type="button" data-skill="PHP" aria-pressed="false">PHP</button><button type="button" data-skill="AWS" aria-pressed="false">AWS</button><button type="button" data-skill="Swift / Kotlin" aria-pressed="false">Swift / Kotlin</button></div>
+            <input type="text" id="skill" name="skill" maxlength="80" placeholder="例：React / TypeScript（自由入力もできます）">
           </fieldset>
           <fieldset>
             <legend class="legend">Q2　希望の最低月単価</legend>
@@ -301,14 +308,13 @@
             </div>
           </fieldset>
           <fieldset>
-            <legend class="legend">Q4　絶対に避けたい地雷条件<span class="opt">複数選択可・1つ以上</span></legend>
+            <legend class="legend">Q4　絶対に避けたい地雷条件<span class="opt">任意・複数選択可</span></legend>
             <div class="choices">
               <label><input type="checkbox" name="ng" value="多重下請け・丸投げ炎上案件"><span>多重下請け・丸投げ炎上案件</span></label>
               <label><input type="checkbox" name="ng" value="すぐ終了する短期・スポット案件"><span>すぐ終了する短期・スポット案件</span></label>
               <label><input type="checkbox" name="ng" value="無茶な仕様変更・連絡が雑な顧客"><span>無茶な仕様変更・連絡が雑な顧客</span></label>
               <label><input type="checkbox" name="ng" value="面談回数が多い・決定が遅い案件"><span>面談回数が多い・決定が遅い案件</span></label>
             </div>
-            <p class="req-note" id="ngError" hidden>避けたい条件を1つ以上選んでください。</p>
           </fieldset>
           <button type="submit" class="btn-primary">条件から診断する（無料）</button>
           <span class="form-note">診断にメールアドレスは不要です。</span>
@@ -327,7 +333,7 @@
           <p class="fine" id="assume"></p>
         </div>
         <div class="block">
-          <h3>2. 面倒なやり取りを減らす「案件獲得ルート戦略」</h3>
+          <h3>2. あなたの条件に合わせた「動き方・確認ポイント」</h3>
           <ul class="list" id="strategy"></ul>
         </div>
         <div class="block">
@@ -339,8 +345,14 @@
 
         <div class="step">
           <div id="step1">
-            <h3>この条件整理シート＆2段階デッドラインをメールで保存する（無料）</h3>
-            <p>いつでも見返せる控えとして送信します。また、ご希望条件に合う継続性の高い厳選案件が見つかった際の優先案内も受け取れます（いつでも解除可）。</p>
+            <h3>有料サポートで、次の案件探しの手間と不安を減らします</h3>
+            <ul class="list paid-list">
+              <li>希望条件に合う、継続性の高い厳選案件の案内</li>
+              <li>複数社とのやり取り・条件すり合わせの手間を軽減</li>
+              <li>提案された案件の地雷・継続性リスクを事前にチェック</li>
+              <li>知人紹介・直案件向けの1枚ポートフォリオと声かけの整理</li>
+            </ul>
+            <p>ご希望の方はメールアドレスをご登録ください。順次ご案内します（いつでも解除できます）。</p>
             <form id="mailForm" action="https://formspree.io/f/mwlllpdl" method="POST">
               <input type="hidden" name="service" value="tsugianken-navi">
               <input type="hidden" name="source" id="sourceField" value="direct">
@@ -353,19 +365,19 @@
               <input type="hidden" name="deadline_result" id="h-result">
               <label class="l" for="email">メールアドレス</label>
               <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
-              <button type="submit" class="btn-primary" style="margin-top:14px">条件シートを保存＆厳選案件の案内を受け取る（無料）</button>
+              <button type="submit" class="btn-primary" style="margin-top:14px">有料サポートの案内を受け取る（無料登録）</button>
               <span class="form-note">案件の紹介や獲得を保証するものではありません。</span>
             </form>
           </div>
           <div id="step2" hidden>
-            <h3>送信が完了しました！ご登録ありがとうございます。</h3>
+            <h3>ご登録ありがとうございます！有料サポートは順次ご案内します。</h3>
             <form id="surveyForm">
-              <p class="survey-q">現在、フリーランスの案件探しをさらに楽にする有料サポート機能を開発中です。「これがあればお金を払ってでも使いたい」と思うものを1つだけ教えてください。</p>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_1"><span>AI案件自動スカウト＆地雷フィルタリング代行（月額 1,980円）— 希望条件に合う継続性の高い厳選案件だけを週1回メールでお届け</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_2"><span>エージェント一括打診・条件すり合わせ代行（買い切り 2,980円）— 複数社への同じ説明・面談日程調整の面倒なやり取りを代行</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_3"><span>求人票・契約書の「地雷＆継続性」AIリスク診断（月額 980円）— 提案された案件がハズレ顧客・短期終了でないか事前判定</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="plan_4"><span>エンド直・知人紹介用「1枚ポートフォリオ＆声かけセット」作成（買い切り 1,480円）— エージェントを介さず優良顧客と直接繋がる仕組み構築</span></label>
-              <label class="ans"><input type="radio" name="answer_id" value="none"><span>今の無料診断（条件整理シート）だけで十分（有料版は不要）</span></label>
+              <p class="survey-q">次の有料サポートのうち、「これがあればお金を払ってでも使いたい」と思うものを1つだけ教えてください。</p>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_1"><span>厳選案件の案内（月額 1,980円）— 希望条件に合う継続性の高い厳選案件だけを週1回メールでお届け</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_2"><span>やり取り・条件すり合わせの手間軽減（買い切り 2,980円）— 複数社への同じ説明・面談日程調整の面倒なやり取りを代行</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_3"><span>地雷・継続性リスクの事前チェック（月額 980円）— 提案された案件がハズレ顧客・短期終了でないか事前判定</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="plan_4"><span>知人紹介・直案件向けの整理（買い切り 1,480円）— エージェントを介さず優良顧客と直接繋がる仕組み構築</span></label>
+              <label class="ans"><input type="radio" name="answer_id" value="none"><span>今の無料診断（条件整理シート）だけで十分（有料サービスは不要）</span></label>
               <button type="submit" class="btn-primary" id="surveyBtn" disabled>回答を送信する</button>
             </form>
             <p class="thanks-msg" id="surveyThanks" hidden>ご回答ありがとうございました！</p>
@@ -379,9 +391,9 @@
 <section>
   <div class="container">
     <div class="section-head"><h2>よくある質問</h2></div>
-    <details><summary>料金はかかりますか？</summary><p>診断と希望条件スペックシートの作成、メールでの保存は無料です。有料のサポート機能は開発を検討している段階で、登録やアンケートへの回答で料金が発生することはありません。</p></details>
-    <details><summary>案件は紹介してもらえますか？</summary><p>案件の紹介や獲得は保証しません。条件に合う案件の案内は、準備ができた場合にお送りするものです。</p></details>
-    <details><summary>入力した内容は誰かに送られますか？</summary><p>診断はお使いの画面の中で行います。メールで保存する場合のみ、入力内容と診断結果を当社に送信します。エージェントなど第三者への自動送信はしません。</p></details>
+    <details><summary>料金はかかりますか？</summary><p>診断と希望条件スペックシートの作成、メールアドレスの登録は無料です。有料サービスは順次ご案内します。登録やアンケートへの回答で料金が発生することはありません。</p></details>
+    <details><summary>案件は紹介してもらえますか？</summary><p>無料の診断では紹介しません。案件の紹介・検索サイトではなく、条件・期限・動き方を整理して、希望条件スペックシートを作るための準備ツールです。有料サポートは、ご登録いただいた方に順次ご案内します。</p></details>
+    <details><summary>入力した内容は誰かに送られますか？</summary><p>診断はお使いの画面の中で行います。メールアドレスを登録する場合のみ、入力内容と診断結果を当社に送信します。エージェントなど第三者への自動送信はしません。</p></details>
     <details><summary>期限やスコアはどう決まりますか？</summary><p>契約終了予定日と、無収入でも生活できる資金の余力から計算する一般的な目安です。実際の状況に合わせて調整してください。</p></details>
   </div>
 </section>
@@ -391,7 +403,7 @@
 <div class="disclaimer">
   <div class="container">
     <h3>ご利用にあたって</h3>
-    <p>次案件ナビは、案件探しの条件と段取りを整理するためのサービスです。案件の紹介・マッチング・獲得、収入や単価の保証、エージェントや発注元とのやり取りの代行、契約や法律についての判断・助言は行いません。表示する期限・スコア・戦略は一般的な目安です。契約の内容や権利については、契約書の内容を確認し、必要に応じて専門家にご相談ください。</p>
+    <p>次案件ナビの無料診断は、案件探しの条件と段取りを整理するためのものです。無料の診断では、案件の紹介・マッチング・獲得、エージェントや発注元とのやり取りの代行は行いません。また、案件の獲得や収入・単価の保証、契約や法律についての判断・助言は行いません。表示する期限・スコア・戦略は一般的な目安です。契約の内容や権利については、契約書の内容を確認し、必要に応じて専門家にご相談ください。</p>
   </div>
 </div>
 
