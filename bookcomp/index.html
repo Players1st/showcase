@@ -522,7 +522,7 @@
   <div class="wrap">
     <div class="note-card">
       <h3>まずは東野圭吾作品から</h3>
-      <p>現在は、東野圭吾の作品に対応しています。ほかの作家は、順次追加していく予定です。所持状況はお使いのブラウザの中にだけ保存されるため、別の端末やブラウザとは共有されません。</p>
+      <p>無料で使えるのは、東野圭吾の作品です。ほかの作家への対応は、有料機能として提供を予定しています。所持状況はお使いのブラウザの中にだけ保存されるため、別の端末やブラウザとは共有されません。</p>
     </div>
     <div class="note-card" style="margin-top:16px;">
       <h3>漫画をお探しの方へ</h3>
@@ -544,7 +544,20 @@
           <li>書店やスマホでの、その場の照合</li>
         </ul>
       </div>
+      <div class="pz-card">
+        <div class="pz-name">有料機能（今後提供予定）</div>
+        <div class="pz-amount">料金未定</div>
+        <ul class="pz-list">
+          <li>ほかの作家への対応</li>
+          <li>アカウントでのデータ同期</li>
+          <li>「今度買う」リスト</li>
+          <li>読書感想メモ</li>
+          <li>所有年月日の記録</li>
+        </ul>
+      </div>
     </div>
+    <p class="pz-note">有料機能は、アプリ内の🔒が付いた項目を押すと、メールで事前登録できます。</p>
+    <p style="margin-top:20px;text-align:center"><a href="app/" class="cta-btn js-open-app">アプリを開いて機能を見る</a></p>
   </div>
 </section>
 
@@ -571,12 +584,20 @@
 </footer>
 
 <script>
-  // MVP（app/）へのリンクのクリックを計測する
-  document.querySelectorAll('.js-open-app').forEach(function(a){
-    a.addEventListener('click', function(){
-      if (typeof window.gtag === 'function') window.gtag('event', 'open_app', { service_name: 'bookcomp', link_location: a.closest('.hero') ? 'hero' : 'bottom' });
+  // アプリ（app/）へのリンク：流入元のパラメータを引き継ぎ、クリックを計測する
+  (function(){
+    var keep = new URLSearchParams();
+    new URLSearchParams(location.search).forEach(function(v, k){
+      if (/^(utm_[a-z_]+|gclid|fbclid)$/.test(k)) keep.append(k, v);
     });
-  });
+    var query = keep.toString();
+    document.querySelectorAll('.js-open-app').forEach(function(a){
+      if (query) a.href = 'app/?' + query;
+      a.addEventListener('click', function(){
+        if (typeof window.gtag === 'function') window.gtag('event', 'open_app', { service_name: 'bookcomp', link_location: a.closest('.hero') ? 'hero' : a.closest('.pz') ? 'pricing' : 'bottom' });
+      });
+    });
+  })();
 </script>
 
 </body>
