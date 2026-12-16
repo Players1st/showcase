@@ -12,9 +12,7 @@
   var AGES = [60, 65, 70, 75, 80, 85, 90];
 
   var form = document.getElementById('check-form');
-  var optin = document.getElementById('optin-form');
   var summaryText = '';   // メールで送る試算結果の要約（render で作る）
-  var userEmail = '';     // STEP 1 で入力されたメールアドレス（STEP 2 の紐づけ用）
 
   function selected(name) {
     return form.querySelector('input[name="' + name + '"]:checked').value;
@@ -137,39 +135,17 @@
     document.getElementById('source').value = src;
   })();
 
-  // STEP 1：有料サービス案内のメール登録 → 成功したら STEP 2（有料サービスのニーズ調査）に切り替える
-  optin.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var btn = optin.querySelector('button');
-    var label = btn.textContent;
-    var fd = new FormData(optin);
-    fd.set('summary', summaryText);
-    fd.set('type', 'result_mail');
-    btn.disabled = true; btn.textContent = '送信中…';
-    fetch(optin.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error();
-        userEmail = String(fd.get('email') || '');
-        document.getElementById('optin-step1').hidden = true;
-        document.getElementById('step2').hidden = false;
-        document.getElementById('step2').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service_name: 'nenkin-kuriage' });
-      })
-      .catch(function () {
-        btn.disabled = false; btn.textContent = label;
-        alert('送信できませんでした。時間をおいてもう一度お試しください。');
-      });
-  });
-
-  // STEP 2：4択を1クリックで回答 → GA4 と Formspree（メールアドレスと紐づけ）に送る
+  // 有料サービスのアンケート：回答を GA4 と Formspree に送る（メールアドレスは、後の登録時に回答と一緒に送る）
   var PLANS = {
-    plan_1: '税・社会保険料を引いた手取り試算：税金・社会保険料を差し引いた、手取りベースの目安を試算',
-    plan_2: '細かい条件でのシミュレーション：無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算',
-    plan_3: '生年月日・決める時期に合わせた個別化＆定期通知：生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知',
-    plan_4: 'シミュレーション結果の保存：試算結果を保存して、いつでも見返せる',
+    plan_1: '手取りの目安つきで比べられる：税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる',
+    plan_2: '自分のケースの比較まとめ：細かい金額・年齢・生年月日を入れて、複数の受け取り方を並べた比較まとめを作る',
+    plan_3: '決める時期のリマインド：生年月日から「いつまでに決めるか」を逆算して、期限前にお知らせ',
+    plan_4: '家族と相談できる1枚まとめ：結論と理由を1枚に整理。印刷や共有でそのまま使える',
     none: '今の無料シミュレーションだけで十分（有料サービスは不要）'
   };
 
+
+  var PRICES = { p_0: '払いたくない', p_1: '500円未満', p_2: '500〜1,000円', p_3: '1,000〜3,000円', p_4: '3,000円以上' };
 
   var survey = document.getElementById('survey');
   var submitBtn = document.getElementById('survey-submit');
@@ -185,34 +161,61 @@
         if (o !== c && ((c.value === 'none') !== (o.value === 'none'))) o.checked = false;
       });
     }
-    submitBtn.disabled = checked().length === 0;
+    refresh();
   });
 
-  // 「この内容で回答する」：選ばれたすべてを GA4 と Formspree（メールアドレスと紐づけ）に送る
-  submitBtn.addEventListener('click', function () {
+  // 価格の質問は、有料のものを選んだときだけ表示する。送信できるのは、「不要」を選んだ場合か、価格まで答えた場合
+  var priceBox = document.getElementById('price-box');
+  function price() { var r = survey.querySelector('input[name="price"]:checked'); return r ? r.value : ''; }
+  function refresh() {
     var sel = checked();
-    if (!sel.length || survey.getAttribute('data-done')) return;
-    survey.setAttribute('data-done', '1');
-    submitBtn.disabled = true;
+    var paid = sel.some(function (c) { return c.value !== 'none'; });
+    priceBox.hidden = !paid;
+    if (!paid) Array.prototype.forEach.call(survey.querySelectorAll('input[name="price"]'), function (r) { r.checked = false; });
+    submitBtn.disabled = !sel.length || (paid && !price());
+  }
+  survey.addEventListener('change', function (e) { if (e.target && e.target.name === 'price') refresh(); });
+
+  // 「この内容で回答する」：選んだもの・価格帯・（入力があれば）メールアドレスを、1回で Formspree に送る
+  survey.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sel = checked();
+    if (!sel.length || submitBtn.disabled || survey.getAttribute('data-done')) return;
+    var email = document.getElementById('email').value.trim();
     var ids = sel.map(function (c) { return c.value; });
     var labels = ids.map(function (id) { return PLANS[id]; });
-    if (typeof window.gtag === 'function') window.gtag('event', 'select_paid_solution', { solution_id: ids.join(', '), solution_label: labels.join(' / ') });
-    // lp-events.js は fetch の Formspree 送信を form_submit として数えるため、
-    // メール登録とは別物のこの送信は XHR で行い、form_submit が二重に数えられないようにする
+    var label = submitBtn.textContent;
     var fd = new FormData();
     fd.set('service', '年金、何歳から？');
     fd.set('type', 'paid_solution_survey');
-    fd.set('email', userEmail);
     fd.set('solution_id', ids.join(', '));
     fd.set('solution', labels.join(' / '));
+    fd.set('price_id', price());
+    fd.set('price', price() ? PRICES[price()] : '');
     fd.set('source', document.getElementById('source').value);
-    try {
-      var x = new XMLHttpRequest();
-      x.open('POST', optin.action);
-      x.setRequestHeader('Accept', 'application/json');
-      x.send(fd);
-    } catch (err) {}
-    survey.hidden = true;
-    document.getElementById('survey-thanks').hidden = false;
+    fd.set('q_pension', document.getElementById('h-pension').value);
+    fd.set('q_age', document.getElementById('h-age').value);
+    fd.set('result', document.getElementById('h-result').value);
+    fd.set('summary', summaryText);
+    if (email) fd.set('email', email);
+    submitBtn.disabled = true; submitBtn.textContent = '送信中…';
+    // 送信の成功は lp-events.js が form_submit として数える
+    fetch(survey.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        survey.setAttribute('data-done', '1');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'select_paid_solution', { solution_id: ids.join(', '), solution_label: labels.join(' / '), price_range: price() || 'none' });
+          if (email) window.gtag('event', 'generate_lead', { service_name: 'nenkin-kuriage' });
+        }
+        survey.hidden = true;
+        document.getElementById('survey-thanks').hidden = false;
+        document.getElementById('survey-mail-thanks').hidden = !email;
+        document.getElementById('survey-thanks').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      })
+      .catch(function () {
+        submitBtn.disabled = false; submitBtn.textContent = label;
+        alert('送信できませんでした。時間をおいてもう一度お試しください。');
+      });
   });
 })();
