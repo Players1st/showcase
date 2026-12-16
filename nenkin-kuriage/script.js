@@ -137,7 +137,7 @@
     document.getElementById('source').value = src;
   })();
 
-  // 結果表示の直後に有料サービスのアンケートを出し、回答後に案内のメール登録（Formspree）を出す。
+  // 結果表示の直後に有料サービスのアンケートを出し、その下に案内のメール登録（Formspree）を置く。
   // 登録時には、選んだオファーと価格帯をメールアドレスと一緒に送る
   optin.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -233,11 +233,7 @@
     picked = { ids: ids.join(', '), labels: labels.join(' / '), price: price() ? PRICES[price()] : '' };
     survey.hidden = true;
     document.getElementById('survey-thanks').hidden = false;
-    // 有料のものを選んだ人にだけ、案内のメール登録を出す
-    if (ids.some(function (id) { return id !== 'none'; })) {
-      var step = document.getElementById('optin-step1');
-      step.hidden = false;
-      step.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
+    // 続けて、案内のメール登録へ進めるようにする
+    document.getElementById('optin-step1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 })();
