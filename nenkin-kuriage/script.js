@@ -13,8 +13,8 @@
 
   var form = document.getElementById('check-form');
   var optin = document.getElementById('optin-form');
+  var picked = { ids: '', labels: '', price: '' };   // アンケートの回答（メール登録時に一緒に送る）
   var summaryText = '';   // メールで送る試算結果の要約（render で作る）
-  var userEmail = '';     // STEP 1 で入力されたメールアドレス（STEP 2 の紐づけ用）
 
   function selected(name) {
     return form.querySelector('input[name="' + name + '"]:checked').value;
@@ -137,7 +137,8 @@
     document.getElementById('source').value = src;
   })();
 
-  // STEP 1：有料サービス案内のメール登録 → 成功したら STEP 2（有料サービスのニーズ調査）に切り替える
+  // 結果表示の直後に有料サービスのアンケートを出し、回答後に案内のメール登録（Formspree）を出す。
+  // 登録時には、選んだオファーと価格帯をメールアドレスと一緒に送る
   optin.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = optin.querySelector('button');
@@ -145,14 +146,15 @@
     var fd = new FormData(optin);
     fd.set('summary', summaryText);
     fd.set('type', 'result_mail');
+    fd.set('solution_id', picked.ids);
+    fd.set('solution', picked.labels);
+    fd.set('price', picked.price);
     btn.disabled = true; btn.textContent = '送信中…';
     fetch(optin.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw new Error();
-        userEmail = String(fd.get('email') || '');
         document.getElementById('optin-step1').hidden = true;
-        document.getElementById('step2').hidden = false;
-        document.getElementById('step2').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        document.getElementById('optin-done').hidden = false;
         if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service_name: 'nenkin-kuriage' });
       })
       .catch(function () {
@@ -161,7 +163,7 @@
       });
   });
 
-  // STEP 2：4択を1クリックで回答 → GA4 と Formspree（メールアドレスと紐づけ）に送る
+  // 有料サービスのアンケート：回答を GA4 と Formspree に送る（メールアドレスは、後の登録時に回答と一緒に送る）
   var PLANS = {
     plan_1: '手取りの目安つきで比べられる：税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる',
     plan_2: '自分のケースの比較まとめ：細かい金額・年齢・生年月日を入れて、複数の受け取り方を並べた比較まとめを作る',
@@ -179,6 +181,7 @@
   function checked() { return boxes.filter(function (c) { return c.checked; }); }
 
   // 排他制御：「不要」をチェック → プラン①〜③を外す／プラン①〜③をチェック → 「不要」を外す
+  survey.addEventListener('submit', function (e) { e.preventDefault(); });
   survey.addEventListener('change', function (e) {
     var c = e.target;
     if (!c || c.name !== 'plan') return;
@@ -216,7 +219,6 @@
     var fd = new FormData();
     fd.set('service', '年金、何歳から？');
     fd.set('type', 'paid_solution_survey');
-    fd.set('email', userEmail);
     fd.set('solution_id', ids.join(', '));
     fd.set('solution', labels.join(' / '));
     fd.set('price_id', price());
@@ -228,7 +230,14 @@
       x.setRequestHeader('Accept', 'application/json');
       x.send(fd);
     } catch (err) {}
+    picked = { ids: ids.join(', '), labels: labels.join(' / '), price: price() ? PRICES[price()] : '' };
     survey.hidden = true;
     document.getElementById('survey-thanks').hidden = false;
+    // 有料のものを選んだ人にだけ、案内のメール登録を出す
+    if (ids.some(function (id) { return id !== 'none'; })) {
+      var step = document.getElementById('optin-step1');
+      step.hidden = false;
+      step.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
   });
 })();
