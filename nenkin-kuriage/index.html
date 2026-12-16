@@ -229,6 +229,7 @@
   .mail-field{margin:18px 0 16px}
   .mail-field .optin-sub{margin-bottom:8px;font-size:14px}
   .choices.price{grid-template-columns:1fr 1fr}
+  .price-label{font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 6px}
   #survey-submit{width:100%;margin-top:6px}
   #survey-submit:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--violet-dark)}
   .survey-thanks{font-weight:700;color:var(--violet-dark);font-size:17px}
@@ -316,7 +317,7 @@
             <label><input type="radio" name="q_age" value="75歳"><span>75歳</span></label>
           </div>
         </div>
-        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの目安や、選択肢にない細かい金額・年齢・生年月日での比較まとめ、決める時期のリマインドは、有料サービスで順次ご案内します。</p>
+        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの試算や、選択肢にない細かい金額・年齢でのシミュレーション、生年月日・決める時期に合わせた個別設計・定期通知・結果保存は、有料サービスで順次ご案内します。</p>
         <button type="submit" class="btn">診断結果を見る</button>
         <p class="form-note">メールアドレスは不要です。回答はこの画面の中だけで使います。</p>
       </form>
@@ -342,19 +343,26 @@
               <input type="hidden" id="h-pension">
               <input type="hidden" id="h-age">
               <input type="hidden" id="h-result">
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>手取りの目安つきで比べられる</b><span>税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>自分のケースの比較まとめ</b><span>細かい金額・年齢・生年月日を入れて、複数の受け取り方を並べた比較まとめを作る</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>決める時期のリマインド</b><span>生年月日から「いつまでに決めるか」を逆算して、期限前にお知らせ</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>家族と相談できる1枚まとめ</b><span>結論と理由を1枚に整理。印刷や共有でそのまま使える</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>税・社会保険料を引いた手取り試算</b><span>税金・社会保険料を差し引いた、手取りベースの目安を試算</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>細かい条件でのシミュレーション</b><span>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>生年月日・決める時期に合わせた個別化＆定期通知</b><span>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>シミュレーション結果の保存</b><span>試算結果を保存して、いつでも見返せる</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料サービスは不要）</b></span></label>
               <div id="price-box" hidden>
-                <p class="survey-q">1回分（あなたのケースの比較まとめ1件）として、いくらまでなら払ってもよいですか？</p>
+                <p class="survey-q">選んだ機能に払ってもよい上限の金額を、1つ選んでください。</p>
+                <p class="price-label">買い切り（1回）</p>
                 <div class="choices price">
-                  <label><input type="radio" name="price" value="p_0"><span>払いたくない</span></label>
-                  <label><input type="radio" name="price" value="p_1"><span>500円未満</span></label>
-                  <label><input type="radio" name="price" value="p_2"><span>500〜1,000円</span></label>
-                  <label><input type="radio" name="price" value="p_3"><span>1,000〜3,000円</span></label>
-                  <label><input type="radio" name="price" value="p_4"><span>3,000円以上</span></label>
+                  <label><input type="radio" name="price" value="s_1"><span>1,000円</span></label>
+                  <label><input type="radio" name="price" value="s_2"><span>2,000円</span></label>
+                  <label><input type="radio" name="price" value="s_3"><span>3,000円</span></label>
+                  <label><input type="radio" name="price" value="s_4"><span>3,000円より高い</span></label>
+                </div>
+                <p class="price-label">月額</p>
+                <div class="choices price">
+                  <label><input type="radio" name="price" value="m_1"><span>月300円</span></label>
+                  <label><input type="radio" name="price" value="m_2"><span>月500円</span></label>
+                  <label><input type="radio" name="price" value="m_3"><span>月900円</span></label>
+                  <label><input type="radio" name="price" value="m_4"><span>月900円より高い</span></label>
                 </div>
               </div>
               <div class="field mail-field">
