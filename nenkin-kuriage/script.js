@@ -12,8 +12,6 @@
   var AGES = [60, 65, 70, 75, 80, 85, 90];
 
   var form = document.getElementById('check-form');
-  var optin = document.getElementById('optin-form');
-  var picked = { ids: '', labels: '', price: '' };   // アンケートの回答（メール登録時に一緒に送る）
   var summaryText = '';   // メールで送る試算結果の要約（render で作る）
 
   function selected(name) {
@@ -137,32 +135,6 @@
     document.getElementById('source').value = src;
   })();
 
-  // 結果表示の直後に有料サービスのアンケートを出し、その下に案内のメール登録（Formspree）を置く。
-  // 登録時には、選んだオファーと価格帯をメールアドレスと一緒に送る
-  optin.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var btn = optin.querySelector('button');
-    var label = btn.textContent;
-    var fd = new FormData(optin);
-    fd.set('summary', summaryText);
-    fd.set('type', 'result_mail');
-    fd.set('solution_id', picked.ids);
-    fd.set('solution', picked.labels);
-    fd.set('price', picked.price);
-    btn.disabled = true; btn.textContent = '送信中…';
-    fetch(optin.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error();
-        document.getElementById('optin-step1').hidden = true;
-        document.getElementById('optin-done').hidden = false;
-        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service_name: 'nenkin-kuriage' });
-      })
-      .catch(function () {
-        btn.disabled = false; btn.textContent = label;
-        alert('送信できませんでした。時間をおいてもう一度お試しください。');
-      });
-  });
-
   // 有料サービスのアンケート：回答を GA4 と Formspree に送る（メールアドレスは、後の登録時に回答と一緒に送る）
   var PLANS = {
     plan_1: '手取りの目安つきで比べられる：税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる',
@@ -181,7 +153,6 @@
   function checked() { return boxes.filter(function (c) { return c.checked; }); }
 
   // 排他制御：「不要」をチェック → プラン①〜③を外す／プラン①〜③をチェック → 「不要」を外す
-  survey.addEventListener('submit', function (e) { e.preventDefault(); });
   survey.addEventListener('change', function (e) {
     var c = e.target;
     if (!c || c.name !== 'plan') return;
@@ -205,17 +176,15 @@
   }
   survey.addEventListener('change', function (e) { if (e.target && e.target.name === 'price') refresh(); });
 
-  // 「この内容で回答する」：選ばれたすべてを GA4 と Formspree（メールアドレスと紐づけ）に送る
-  submitBtn.addEventListener('click', function () {
+  // 「この内容で回答する」：選んだもの・価格帯・（入力があれば）メールアドレスを、1回で Formspree に送る
+  survey.addEventListener('submit', function (e) {
+    e.preventDefault();
     var sel = checked();
-    if (!sel.length || survey.getAttribute('data-done')) return;
-    survey.setAttribute('data-done', '1');
-    submitBtn.disabled = true;
+    if (!sel.length || submitBtn.disabled || survey.getAttribute('data-done')) return;
+    var email = document.getElementById('email').value.trim();
     var ids = sel.map(function (c) { return c.value; });
     var labels = ids.map(function (id) { return PLANS[id]; });
-    if (typeof window.gtag === 'function') window.gtag('event', 'select_paid_solution', { solution_id: ids.join(', '), solution_label: labels.join(' / '), price_range: price() || 'none' });
-    // lp-events.js は fetch の Formspree 送信を form_submit として数えるため、
-    // メール登録とは別物のこの送信は XHR で行い、form_submit が二重に数えられないようにする
+    var label = submitBtn.textContent;
     var fd = new FormData();
     fd.set('service', '年金、何歳から？');
     fd.set('type', 'paid_solution_survey');
@@ -224,16 +193,29 @@
     fd.set('price_id', price());
     fd.set('price', price() ? PRICES[price()] : '');
     fd.set('source', document.getElementById('source').value);
-    try {
-      var x = new XMLHttpRequest();
-      x.open('POST', optin.action);
-      x.setRequestHeader('Accept', 'application/json');
-      x.send(fd);
-    } catch (err) {}
-    picked = { ids: ids.join(', '), labels: labels.join(' / '), price: price() ? PRICES[price()] : '' };
-    survey.hidden = true;
-    document.getElementById('survey-thanks').hidden = false;
-    // 続けて、案内のメール登録へ進めるようにする
-    document.getElementById('optin-step1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    fd.set('q_pension', document.getElementById('h-pension').value);
+    fd.set('q_age', document.getElementById('h-age').value);
+    fd.set('result', document.getElementById('h-result').value);
+    fd.set('summary', summaryText);
+    if (email) fd.set('email', email);
+    submitBtn.disabled = true; submitBtn.textContent = '送信中…';
+    // 送信の成功は lp-events.js が form_submit として数える
+    fetch(survey.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        survey.setAttribute('data-done', '1');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'select_paid_solution', { solution_id: ids.join(', '), solution_label: labels.join(' / '), price_range: price() || 'none' });
+          if (email) window.gtag('event', 'generate_lead', { service_name: 'nenkin-kuriage' });
+        }
+        survey.hidden = true;
+        document.getElementById('survey-thanks').hidden = false;
+        document.getElementById('survey-mail-thanks').hidden = !email;
+        document.getElementById('survey-thanks').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      })
+      .catch(function () {
+        submitBtn.disabled = false; submitBtn.textContent = label;
+        alert('送信できませんでした。時間をおいてもう一度お試しください。');
+      });
   });
 })();

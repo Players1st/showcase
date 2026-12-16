@@ -226,6 +226,8 @@
   .opt-body b{display:block;font-size:16px}
   .opt-body span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.6}
   #price-box{margin:14px 0 6px}
+  .mail-field{margin:18px 0 16px}
+  .mail-field .optin-sub{margin-bottom:8px;font-size:14px}
   .choices.price{grid-template-columns:1fr 1fr}
   #survey-submit{width:100%;margin-top:6px}
   #survey-submit:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--violet-dark)}
@@ -335,7 +337,11 @@
           <div id="step2">
             <h4>より便利な機能を有料サービスで提供します。使ってみたいものはどれですか？</h4>
             <p class="optin-sub">診断結果を見たうえで、近いものを選んでください（複数選択できます）。回答は、有料サービスの内容と価格を決める参考にします。</p>
-            <form id="survey" novalidate>
+            <form id="survey" action="https://formspree.io/f/xwlldlkb" method="POST">
+              <input type="hidden" id="source" value="direct">
+              <input type="hidden" id="h-pension">
+              <input type="hidden" id="h-age">
+              <input type="hidden" id="h-result">
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>手取りの目安つきで比べられる</b><span>税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>自分のケースの比較まとめ</b><span>細かい金額・年齢・生年月日を入れて、複数の受け取り方を並べた比較まとめを作る</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>決める時期のリマインド</b><span>生年月日から「いつまでに決めるか」を逆算して、期限前にお知らせ</span></span></label>
@@ -351,29 +357,17 @@
                   <label><input type="radio" name="price" value="p_4"><span>3,000円以上</span></label>
                 </div>
               </div>
-              <button type="button" class="btn" id="survey-submit" disabled>この内容で回答する</button>
+              <div class="field mail-field">
+                <label for="email">メールアドレス</label>
+                <p class="optin-sub">今後、有料サービスのリリース時の案内などを受け取りたい場合は、ご登録ください。</p>
+                <input type="email" id="email" placeholder="example@email.com" autocomplete="email">
+              </div>
+              <button type="submit" class="btn" id="survey-submit" disabled>この内容で回答する</button>
+              <p class="opt-note">メールアドレスを登録した場合は、サービスのご案内以外には使いません。いつでも解除できます。</p>
             </form>
             <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！</p>
+            <p id="survey-mail-thanks" class="survey-thanks" hidden>ご登録いただいたメールアドレス宛に、有料サービスのリリース時などに順次ご案内します。</p>
           </div>
-
-          <div id="optin-step1">
-            <h4>有料サービスの案内を受け取る（無料登録）</h4>
-            <p class="optin-sub">ご希望の方は、メールアドレスをご登録ください。アンケートで選んだものを中心に、準備ができ次第、順次ご案内します。</p>
-            <form id="optin-form" action="https://formspree.io/f/xwlldlkb" method="POST">
-              <input type="hidden" name="service" value="年金、何歳から？">
-              <input type="hidden" name="source" id="source" value="direct">
-              <input type="hidden" name="q_pension" id="h-pension">
-              <input type="hidden" name="q_age" id="h-age">
-              <input type="hidden" name="result" id="h-result">
-              <div class="field">
-                <label for="email">メールアドレス</label>
-                <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
-              </div>
-              <button type="submit" class="btn">メールで案内を受け取る（無料登録）</button>
-              <p class="opt-note">登録は無料です。サービスのご案内以外にメールは使いません。いつでも解除できます。</p>
-            </form>
-          </div>
-          <p id="optin-done" class="survey-thanks" hidden>ご登録ありがとうございます！有料サービスは、ご入力いただいたメールアドレス宛に順次ご案内します。</p>
         </div>
       </div>
     </div>
