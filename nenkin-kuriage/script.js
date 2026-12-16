@@ -145,7 +145,7 @@
   };
 
 
-  var PRICES = { s_1: '買い切り 1,000〜3,000円', s_2: '買い切り 3,000円以上', m_1: '月額 300〜500円', m_2: '月額 500〜900円' };
+  var PRICES = { s_1: '買い切り 1,000円', s_2: '買い切り 2,000円', s_3: '買い切り 3,000円', s_4: '買い切り 3,000円より高い', m_1: '月額 300円', m_2: '月額 500円', m_3: '月額 900円', m_4: '月額 900円より高い' };
 
   var survey = document.getElementById('survey');
   var submitBtn = document.getElementById('survey-submit');
