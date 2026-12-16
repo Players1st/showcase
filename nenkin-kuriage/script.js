@@ -145,7 +145,7 @@
   };
 
 
-  var PRICES = { p_0: '払いたくない', p_1: '500円未満', p_2: '500〜1,000円', p_3: '1,000〜3,000円', p_4: '3,000円以上' };
+  var PRICES = { s_1: '買い切り 1,000〜3,000円', s_2: '買い切り 3,000円以上', m_1: '月額 300〜500円', m_2: '月額 500〜900円' };
 
   var survey = document.getElementById('survey');
   var submitBtn = document.getElementById('survey-submit');

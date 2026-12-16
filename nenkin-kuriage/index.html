@@ -229,6 +229,7 @@
   .mail-field{margin:18px 0 16px}
   .mail-field .optin-sub{margin-bottom:8px;font-size:14px}
   .choices.price{grid-template-columns:1fr 1fr}
+  .price-label{font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 6px}
   #survey-submit{width:100%;margin-top:6px}
   #survey-submit:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--violet-dark)}
   .survey-thanks{font-weight:700;color:var(--violet-dark);font-size:17px}
@@ -348,13 +349,16 @@
               <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>シミュレーション結果の保存</b><span>試算結果を保存して、いつでも見返せる</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料サービスは不要）</b></span></label>
               <div id="price-box" hidden>
-                <p class="survey-q">選んだ機能を1回使うとしたら、いくらまでなら払ってもよいですか？</p>
+                <p class="survey-q">選んだ機能に払ってもよい金額に近いものを、1つ選んでください。</p>
+                <p class="price-label">買い切り（1回）</p>
                 <div class="choices price">
-                  <label><input type="radio" name="price" value="p_0"><span>払いたくない</span></label>
-                  <label><input type="radio" name="price" value="p_1"><span>500円未満</span></label>
-                  <label><input type="radio" name="price" value="p_2"><span>500〜1,000円</span></label>
-                  <label><input type="radio" name="price" value="p_3"><span>1,000〜3,000円</span></label>
-                  <label><input type="radio" name="price" value="p_4"><span>3,000円以上</span></label>
+                  <label><input type="radio" name="price" value="s_1"><span>1,000〜3,000円</span></label>
+                  <label><input type="radio" name="price" value="s_2"><span>3,000円以上</span></label>
+                </div>
+                <p class="price-label">月額</p>
+                <div class="choices price">
+                  <label><input type="radio" name="price" value="m_1"><span>月300〜500円</span></label>
+                  <label><input type="radio" name="price" value="m_2"><span>月500〜900円</span></label>
                 </div>
               </div>
               <div class="field mail-field">
