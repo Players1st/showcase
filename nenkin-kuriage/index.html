@@ -225,6 +225,8 @@
   label.opt-plan:has(input:focus-visible){outline:3px solid var(--mint)}
   .opt-body b{display:block;font-size:16px}
   .opt-body span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.6}
+  #price-box{margin:14px 0 6px}
+  .choices.price{grid-template-columns:1fr 1fr}
   #survey-submit{width:100%;margin-top:6px}
   #survey-submit:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--violet-dark)}
   .survey-thanks{font-weight:700;color:var(--violet-dark);font-size:17px}
@@ -317,7 +319,7 @@
             <label><input type="radio" name="q_age" value="75歳"><span>75歳</span></label>
           </div>
         </div>
-        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの試算や、選択肢にない細かい金額・年齢でのシミュレーション、生年月日・決める時期に合わせた個別設計・定期通知・結果保存は、有料サービスで順次ご案内します。</p>
+        <p class="scope-note">※無料版は代表的な3択での簡易試算（税・社会保険料を引く前の額面ベース）です。手取りの目安や、選択肢にない細かい金額・年齢・生年月日での比較まとめ、決める時期のリマインドは、有料サービスで順次ご案内します。</p>
         <button type="submit" class="btn">診断結果を見る</button>
         <p class="form-note">メールアドレスは不要です。回答はこの画面の中だけで使います。</p>
       </form>
@@ -336,8 +338,8 @@
 
         <div class="optin">
           <div id="optin-step1">
-            <h4>有料サービスでは、もっと使いたくなる機能をご用意します</h4>
-            <p class="optin-sub">手取りでの試算や、細かい条件でのシミュレーション、決める時期に合わせた通知などをお届けします。メールアドレスをご登録ください。順次ご案内します。</p>
+            <h4>自分のケースで迷わず決めるための、有料サービスをご用意します</h4>
+            <p class="optin-sub">手取りの目安つきの比較、自分のケースの比較まとめ、決める時期のリマインドなどを用意します。ご希望の方はメールアドレスをご登録ください。順次ご案内します。</p>
             <form id="optin-form" action="https://formspree.io/f/xwlldlkb" method="POST">
               <input type="hidden" name="service" value="年金、何歳から？">
               <input type="hidden" name="source" id="source" value="direct">
@@ -356,24 +358,34 @@
           <div id="step2" hidden>
             <h4>ご登録ありがとうございます！有料サービスの機能は、ご入力いただいたメールアドレス宛に順次ご案内します。</h4>
             <div id="survey">
-              <p class="survey-q">【10秒アンケート】有料サービスで、どの機能を使ってみたいですか？（複数選択できます）</p>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>税・社会保険料を引いた手取り試算</b><span>税金・社会保険料を差し引いた、手取りベースの目安を試算</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>細かい条件でのシミュレーション</b><span>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>生年月日・決める時期に合わせた個別化＆定期通知</b><span>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>シミュレーション結果の保存</b><span>試算結果を保存して、いつでも見返せる</span></span></label>
+              <p class="survey-q">【10秒アンケート】自分のケースで迷わず決めるために、欲しいものはどれですか？（複数選択できます）</p>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>手取りの目安つきで比べられる</b><span>税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>自分のケースの比較まとめ</b><span>細かい金額・年齢・生年月日を入れて、複数の受け取り方を並べた比較まとめを作る</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>決める時期のリマインド</b><span>生年月日から「いつまでに決めるか」を逆算して、期限前にお知らせ</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>家族と相談できる1枚まとめ</b><span>結論と理由を1枚に整理。印刷や共有でそのまま使える</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料サービスは不要）</b></span></label>
+              <div id="price-box" hidden>
+                <p class="survey-q">1回分（あなたのケースの比較まとめ1件）として、いくらまでなら払ってもよいですか？</p>
+                <div class="choices price">
+                  <label><input type="radio" name="price" value="p_0"><span>払いたくない</span></label>
+                  <label><input type="radio" name="price" value="p_1"><span>500円未満</span></label>
+                  <label><input type="radio" name="price" value="p_2"><span>500〜1,000円</span></label>
+                  <label><input type="radio" name="price" value="p_3"><span>1,000〜3,000円</span></label>
+                  <label><input type="radio" name="price" value="p_4"><span>3,000円以上</span></label>
+                </div>
+              </div>
               <button type="button" class="btn" id="survey-submit" disabled>この内容で回答する</button>
             </div>
-            <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！選ばれた機能は、優先してご案内します。</p>
+            <p id="survey-thanks" class="survey-thanks" hidden>ご回答ありがとうございました！ご回答は、有料サービスの内容と価格を決める参考にします。選ばれたものは優先してご案内します。</p>
           </div>
         </div>
         <div class="paid-box">
-          <h4>有料サービスで使える機能（順次ご案内）</h4>
+          <h4>有料サービスで用意するもの（順次ご案内）</h4>
           <ul>
-            <li><b>税・社会保険料を引いた手取り試算：</b>税金・社会保険料を差し引いた、手取りベースの目安を試算</li>
-            <li><b>細かい条件でのシミュレーション：</b>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</li>
-            <li><b>生年月日・決める時期に合わせた個別化＆定期通知：</b>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</li>
-            <li><b>シミュレーション結果の保存：</b>試算結果を保存して、いつでも見返せる</li>
+            <li><b>手取りの目安つきで比べられる：</b>税金・社会保険料を引いた手取りの目安で、受給開始年齢ごとの違いを比べる</li>
+            <li><b>自分のケースの比較まとめ：</b>細かい金額・年齢・生年月日を入れて、複数の受け取り方を並べた比較まとめを作る</li>
+            <li><b>決める時期のリマインド：</b>生年月日から「いつまでに決めるか」を逆算して、期限前にお知らせ</li>
+            <li><b>家族と相談できる1枚まとめ：</b>結論と理由を1枚に整理。印刷や共有でそのまま使える</li>
           </ul>
         </div>
       </div>
