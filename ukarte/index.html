@@ -197,31 +197,10 @@
 
   .hero-sub strong { color: var(--dark); font-weight: 500; }
 
-  .hero-form {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .hero-input {
-    flex: 1;
-    min-width: 200px;
-    height: 52px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 0 18px;
-    font-size: 16px;
-    font-family: inherit;
-    background: var(--white);
-    color: var(--dark);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .hero-input:focus { border-color: var(--blue); }
-  .hero-input::placeholder { color: var(--muted); }
-
   .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
     height: 52px;
     background: var(--coral);
     color: #fff;
@@ -967,12 +946,7 @@
         診察内容をメモして、家族につなぐ。<br>
         <strong>通院・服薬・健康記録を、摩擦ゼロでひとつに。</strong>
       </p>
-      <form class="hero-form" id="register" onsubmit="submitEmailForm(event, this)">
-        <input type="email" name="email" class="hero-input" placeholder="メールアドレスを入力" required />
-        <input type="hidden" name="price_shown" value="ひとりプラン 無料／家族プラン ¥980/月">
-        <input type="hidden" name="source" class="source-field">
-        <button class="hero-btn" type="submit">無料で事前登録</button>
-      </form>
+      <a href="#register" class="hero-btn">無料で事前登録する</a>
       <p class="hero-note">ひとりプランは無料・登録時点では課金されません</p>
     </div>
 
@@ -1225,7 +1199,7 @@
 </section>
 
 <!-- CTA -->
-<section class="cta">
+<section class="cta" id="register">
   <div class="cta-inner">
     <div class="cta-badge">β版 先行登録受付中</div>
     <h2>あなたと家族の健康管理を、<br>もっとシンプルに。</h2>
