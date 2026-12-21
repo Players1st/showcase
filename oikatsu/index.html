@@ -15,20 +15,20 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>老い活 — 毎日をポチって、元気を積み上げよう</title>
-<meta name="description" content="シニアの日々の習慣をスコア化して、続けることを楽しくするサービス。散歩や服薬の記録を押すだけで達成感を可視化します。家族プラン月額¥980。">
+<meta name="description" content="シニアの日々の習慣をスコア化して、続けることを楽しくするサービス。散歩や服薬の記録を押すだけで達成感を可視化します。記録とスコアは無料、家族への共有は家族プラン月額¥980。">
 <link rel="canonical" href="https://showcase.p1st.app/oikatsu/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/oikatsu/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="老い活 — 毎日をポチって、元気を積み上げよう">
-<meta property="og:description" content="シニアの日々の習慣をスコア化して、続けることを楽しくするサービス。散歩や服薬の記録を押すだけで達成感を可視化します。家族プラン月額¥980。">
+<meta property="og:description" content="シニアの日々の習慣をスコア化して、続けることを楽しくするサービス。散歩や服薬の記録を押すだけで達成感を可視化します。記録とスコアは無料、家族への共有は家族プラン月額¥980。">
 <meta property="og:image" content="https://showcase.p1st.app/og/oikatsu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="老い活 — 毎日をポチって、元気を積み上げよう">
-<meta name="twitter:description" content="シニアの日々の習慣をスコア化して、続けることを楽しくするサービス。散歩や服薬の記録を押すだけで達成感を可視化します。家族プラン月額¥980。">
+<meta name="twitter:description" content="シニアの日々の習慣をスコア化して、続けることを楽しくするサービス。散歩や服薬の記録を押すだけで達成感を可視化します。記録とスコアは無料、家族への共有は家族プラン月額¥980。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/oikatsu.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
@@ -517,6 +517,13 @@
   .pz .pz-list li{ font-size: 16px; }
   .pz .pz-name{ font-size: 15px; }
   .pz .pz-amount{ font-size: 32px; }
+  /* ---------- Free plan (#219) ---------- */
+  .pz-badge{ display:inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 10px; border-radius: 100px; margin-left: 6px; vertical-align: 1px; color: #fff; background: var(--green); }
+  .plan-choice{ border: 0; padding: 0; margin: 0 0 18px; text-align: left; }
+  .plan-choice legend{ font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-bottom: 8px; padding: 0; }
+  .plan-choice label{ display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); font-size: 14.5px; color: var(--ink); cursor: pointer; line-height: 1.5; }
+  .plan-choice input{ accent-color: var(--green); width: 17px; height: 17px; margin: 0; flex: none; }
+  .plan-choice label:has(input:checked){ border-color: var(--green); }
 </style>
 </head>
 <body>
@@ -524,7 +531,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo"><span>老い</span>活</div>
-  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">¥980/月で事前登録</button>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">無料で事前登録</button>
 </nav>
 
 <!-- HERO -->
@@ -542,10 +549,10 @@
         毎日の小さな積み上げが、自信に変わります。
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">¥980/月で事前登録する</button>
+        <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">無料で事前登録する</button>
         <button class="btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">使い方を見る</button>
       </div>
-      <p class="hero-note">家族プラン 月額¥980・スマホだけで始められます</p>
+      <p class="hero-note">記録とスコアは無料・登録時点では課金されません</p>
     </div>
     <div class="hero-visual">
       <div class="phone">
@@ -684,14 +691,23 @@
 <section class="pz" id="pricing">
   <div class="pz-inner">
     <div class="section-eyebrow">料金</div>
-    <h2 class="section-title">家族プラン 月額¥980</h2>
+    <h2 class="section-title">記録は無料。<br>家族とつながるなら月額¥980</h2>
     <div class="pz-grid">
       <div class="pz-card main">
-        <div class="pz-name">家族プラン</div>
-        <div class="pz-amount">¥980 <span>/ 月</span></div>
+        <div class="pz-name">ベーシック<span class="pz-badge">無料</span></div>
+        <div class="pz-amount">¥0 <span>/ 月</span></div>
         <ul class="pz-list">
           <li>散歩・服薬・食事などを、ボタンひとつで毎日記録</li>
           <li>今日の元気スコアと、連続日数のバッジ</li>
+        </ul>
+      </div>
+      <div class="pz-card">
+        <div class="pz-name">家族プラン</div>
+        <div class="pz-amount">¥980 <span>/ 月</span></div>
+        <ul class="pz-list">
+          <li>毎日のスコアを、家族のLINEに自動でお届け</li>
+          <li>記録がない日は、家族にお知らせ</li>
+          <li>1週間の様子をまとめた週ごとのレポート</li>
         </ul>
       </div>
     </div>
@@ -761,12 +777,35 @@
         <div class="form-error" id="device-error">選択してください</div>
       </div>
 
-      <input type="hidden" name="price_shown" value="家族プラン ¥980/月">
+      <!-- 使ってみたいプラン（#219） -->
+      <div class="form-group">
+        <label class="form-label">使ってみたいプラン<span class="req" style="color:var(--ink-muted)">任意</span></label>
+        <div class="radio-group" id="plan-group" style="flex-direction:column">
+          <label class="radio-card" onclick="selectRadio(this,'plan')">
+            <input type="radio" name="plan_interest" value="無料プラン">
+            <span class="radio-dot"></span>
+            無料のベーシックで試したい
+          </label>
+          <label class="radio-card" onclick="selectRadio(this,'plan')">
+            <input type="radio" name="plan_interest" value="有料プラン">
+            <span class="radio-dot"></span>
+            家族プラン（¥980/月）も使いたい
+          </label>
+          <label class="radio-card" onclick="selectRadio(this,'plan')">
+            <input type="radio" name="plan_interest" value="未定">
+            <span class="radio-dot"></span>
+            まだ決めていない
+          </label>
+        </div>
+        <div class="form-error" id="plan-error"></div>
+      </div>
+
+      <input type="hidden" name="price_shown" value="ベーシック 無料／家族プラン ¥980/月">
       <input type="hidden" name="source" id="sourceField">
       <button class="form-submit" id="submit-btn" type="submit">
-        ¥980/月で事前登録する
+        無料で事前登録する
       </button>
-      <p class="form-note">個人情報はリリースのご連絡にのみ使用します</p>
+      <p class="form-note">登録時点では課金されません。個人情報はリリースのご連絡にのみ使用します</p>
     </form>
 
     <!-- サンクス画面 -->
@@ -851,7 +890,7 @@ function submitForm(event) {
     .catch(function() {
       alert('送信に失敗しました。時間をおいて再度お試しください。');
       btn.disabled = false;
-      btn.textContent = '¥980/月で事前登録する';
+      btn.textContent = '無料で事前登録する';
     });
 }
 </script>
