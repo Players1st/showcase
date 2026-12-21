@@ -15,20 +15,20 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>今日は出かけない方がいい？外出して大丈夫かをAIが判定｜おでかけOK</title>
-<meta name="description" content="暑さや体調が気になる日に、今日出かけて大丈夫かを毎朝AIが判定して通知。気温・湿度だけでなく、あなたの体力・持病を踏まえた外出判定で、入力の手間はほぼゼロ。月額¥480。">
+<meta name="description" content="暑さや体調が気になる日に、今日出かけて大丈夫かを毎朝AIが判定して通知。気温・湿度だけでなく、あなたの体力・持病を踏まえた外出判定で、入力の手間はほぼゼロ。本人への毎朝の判定は無料、家族への通知つきは月額¥480。">
 <link rel="canonical" href="https://showcase.p1st.app/odekake-ok/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/odekake-ok/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="今日は出かけない方がいい？外出して大丈夫かをAIが判定｜おでかけOK">
-<meta property="og:description" content="暑さや体調が気になる日に、今日出かけて大丈夫かを毎朝AIが判定して通知。気温・湿度だけでなく、あなたの体力・持病を踏まえた外出判定で、入力の手間はほぼゼロ。月額¥480。">
+<meta property="og:description" content="暑さや体調が気になる日に、今日出かけて大丈夫かを毎朝AIが判定して通知。気温・湿度だけでなく、あなたの体力・持病を踏まえた外出判定で、入力の手間はほぼゼロ。本人への毎朝の判定は無料、家族への通知つきは月額¥480。">
 <meta property="og:image" content="https://showcase.p1st.app/og/odekake-ok.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="今日は出かけない方がいい？外出して大丈夫かをAIが判定｜おでかけOK">
-<meta name="twitter:description" content="暑さや体調が気になる日に、今日出かけて大丈夫かを毎朝AIが判定して通知。気温・湿度だけでなく、あなたの体力・持病を踏まえた外出判定で、入力の手間はほぼゼロ。月額¥480。">
+<meta name="twitter:description" content="暑さや体調が気になる日に、今日出かけて大丈夫かを毎朝AIが判定して通知。気温・湿度だけでなく、あなたの体力・持病を踏まえた外出判定で、入力の手間はほぼゼロ。本人への毎朝の判定は無料、家族への通知つきは月額¥480。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/odekake-ok.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -398,6 +398,13 @@
   .pz-name{ font-size: 13px; font-weight: 700; color: var(--ink-soft); }
   .pz-amount{ font-size: 28px; font-weight: 900; line-height: 1.4; margin: 4px 0 12px; color: var(--navy-900); }
   .pz-amount span{ font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+  /* ---------- Free plan (#219) ---------- */
+  .pz-badge{ display:inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 10px; border-radius: 100px; margin-left: 6px; vertical-align: 1px; color: #fff; background: var(--sun-deep); }
+  .plan-choice{ border: 0; padding: 0; margin: 0 0 18px; text-align: left; }
+  .plan-choice legend{ font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; padding: 0; }
+  .plan-choice label{ display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font-size: 14.5px; color: var(--navy-900); cursor: pointer; line-height: 1.5; }
+  .plan-choice input{ accent-color: var(--sun-deep); width: 17px; height: 17px; margin: 0; flex: none; }
+  .plan-choice label:has(input:checked){ border-color: var(--sun-deep); }
   .pz-list{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .pz-list li{ position: relative; padding-left: 20px; font-size: 13.5px; line-height: 1.7; color: var(--navy-900); }
   .pz-list li::before{ content: ""; position: absolute; left: 2px; top: .62em; width: 9px; height: 5px;
@@ -424,9 +431,9 @@
       <h1>今日暑そうだけど、<br>出かけて<span class="accent">大丈夫？</span><br>をAIが毎朝教えてくれる。</h1>
       <p class="sub">気温・湿度だけじゃない。<strong>あなたの体力・持病を踏まえた</strong>「その人のための」外出判定。<br>入力の手間はほぼゼロ。通知を見るだけ。</p>
       <div class="hero-ctas">
-        <a href="#form" class="btn-primary">¥480/月で事前登録する →</a>
+        <a href="#form" class="btn-primary">無料で事前登録する →</a>
       </div>
-      <p class="hero-note" style="margin-top:18px;">料金は月額¥480です。先行登録の方には、リリース時に優先案内をお送りします。</p>
+      <p class="hero-note" style="margin-top:18px;">毎朝の判定は無料で使えます。登録時点では課金されません。先行登録の方には、リリース時に優先案内をお送りします。</p>
     </div>
 
     <div>
@@ -574,16 +581,25 @@
   <div class="wrap-narrow">
     <div class="section-head">
       <div class="kicker">料金</div>
-      <h2>おでかけOK 月額¥480</h2>
+      <h2>毎朝の判定は無料。<br>家族にも届けるなら月額¥480</h2>
     </div>
     <div class="pz-grid">
       <div class="pz-card main">
-        <div class="pz-name">おでかけOK</div>
-        <div class="pz-amount">¥480 <span>/ 月</span></div>
+        <div class="pz-name">ベーシック<span class="pz-badge">無料</span></div>
+        <div class="pz-amount">¥0 <span>/ 月</span></div>
         <ul class="pz-list">
           <li>体力・持病を踏まえた、その人のための外出判定</li>
-          <li>毎朝の通知</li>
+          <li>毎朝、本人のスマホに通知</li>
           <li>むずかしい数値ではなく、3つの言葉で表示</li>
+        </ul>
+      </div>
+      <div class="pz-card">
+        <div class="pz-name">家族プラン</div>
+        <div class="pz-amount">¥480 <span>/ 月</span></div>
+        <ul class="pz-list">
+          <li>要注意・外出不可の日は、家族にも通知</li>
+          <li>出かけやすい時間帯の目安をお知らせ</li>
+          <li>ベーシックの機能はすべて利用可</li>
         </ul>
       </div>
     </div>
@@ -595,7 +611,7 @@
     <div class="form-head">
       <div class="kicker">先行登録</div>
       <h2>リリースの最新情報を、<br>一番早くお届けします。</h2>
-      <p>料金は月額¥480です。ご登録は30秒で完了します。ご登録いただいたメールアドレスは、本サービスのご案内以外には使用しません。</p>
+      <p>毎朝の判定は無料、家族への通知つきは月額¥480です。ご登録は30秒で完了し、登録時点では課金されません。ご登録いただいたメールアドレスは、本サービスのご案内以外には使用しません。</p>
     </div>
 
     <div class="form-card">
@@ -608,9 +624,15 @@
           <label class="field-label" for="relation">ご自身の立場 <span class="badge optional">任意</span></label>
           <input type="text" id="relation" name="relation" placeholder="例：本人／離れて暮らす家族">
         </div>
-        <input type="hidden" name="price_shown" value="おでかけOK ¥480/月">
+        <fieldset class="plan-choice">
+        <legend>使ってみたいプラン（任意）</legend>
+        <label><input type="radio" name="plan_interest" value="無料プラン"> 無料プランで試したい</label>
+        <label><input type="radio" name="plan_interest" value="有料プラン"> 家族プラン（¥480/月）も使いたい</label>
+        <label><input type="radio" name="plan_interest" value="未定"> まだ決めていない</label>
+      </fieldset>
+        <input type="hidden" name="price_shown" value="ベーシック 無料／家族プラン ¥480/月">
         <input type="hidden" name="source" id="sourceField">
-        <button type="submit" class="form-submit">¥480/月で事前登録する</button>
+        <button type="submit" class="form-submit">無料で事前登録する</button>
         <p class="form-fine">登録はいつでも解除できます。営業のご連絡は行いません。</p>
       </form>
 
