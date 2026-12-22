@@ -1,4 +1,4 @@
-// 年金、何歳から？：2問（代表的な3択）の回答から、選んだ受給開始年齢の増減率・月額と損益分岐年齢を表示し（年齢別の累計比較は有料版で扱う）、有料サービス案内のメール登録（Formspree）と、有料機能のニーズ調査を受け付ける
+// 年金、何歳から？：2問（代表的な3択）の回答から、選んだ受給開始年齢の増減率・月額と損益分岐年齢、60・70・80・90歳時点の累計比較を表示し、有料サービス案内のメール登録（Formspree）と、有料機能のニーズ調査を受け付ける
 (function () {
   'use strict';
 
@@ -7,7 +7,10 @@
   var DEFER = 0.007;  // 繰り下げ：1か月あたり +0.7%（最大84%）
   var EARLY = 0.004;  // 繰上げ：1か月あたり -0.4%（1962年4月2日以降生まれ）
   // Q2の3択：受給開始年齢と増減率（60歳は繰上げ、65歳は標準、75歳は繰り下げ）
+  var STARTS = [60, 65, 75];
   function rateOf(start) { return start < 65 ? -(65 - start) * 12 * EARLY : (start - 65) * 12 * DEFER; }
+  // 累計比較表の年齢（無料版は10歳ごとの目安。1歳ごとの表は有料版で扱う）
+  var AGES = [60, 70, 80, 90];
 
   var form = document.getElementById('check-form');
   var summaryText = '';   // メールで送る試算結果の要約（render で作る）
@@ -27,6 +30,10 @@
     if (m >= 12) { y += 1; m = 0; }
     return y + '歳' + (m ? m + 'か月' : '');
   }
+  // age歳までの累計受給額（万円）
+  function cum(monthly, start, age) { return age > start ? monthly * 12 * (age - start) : 0; }
+
+  var LABEL = { 60: '60歳繰上げ', 65: '65歳（標準）', 75: '75歳繰り下げ' };
   function render(a) {
     var m = PENSION[a.pension];
     var start = parseInt(a.age, 10);
@@ -65,15 +72,33 @@
         '<li><span>損益分岐年齢（65歳受給と累計が入れ替わる年齢）</span><b>約' + ageText(be) + '</b></li>';
     }
 
+    // 累計の比較表：60歳繰上げ・65歳（標準）・75歳繰り下げの3列。選んだ年齢の列に印をつける
+    var monthly = STARTS.map(function (st) { return m * (1 + rateOf(st)); });
+    var html = '<table class="r-cmp"><thead><tr><th>累計（万円）</th>' + STARTS.map(function (st) {
+      return '<th' + (st === start ? ' class="sel"' : '') + '>' + LABEL[st] + (st === start ? '<br>（選択）' : '') + '</th>';
+    }).join('') + '</tr></thead><tbody>';
+    var lines = [];
+    AGES.forEach(function (age) {
+      var vals = STARTS.map(function (st, i) { return cum(monthly[i], st, age); });
+      var best = Math.max.apply(null, vals);
+      html += '<tr><td>' + age + '歳まで</td>' + vals.map(function (v, i) {
+        var cls = (v > 0 && v === best ? 'win' : '') + (STARTS[i] === start ? ' sel' : '');
+        return '<td' + (cls.trim() ? ' class="' + cls.trim() + '"' : '') + '>' + (v > 0 ? Math.round(v).toLocaleString() : '—') + '</td>';
+      }).join('') + '</tr>';
+      lines.push(age + '歳まで：' + vals.map(function (v, i) { return LABEL[STARTS[i]] + ' ' + (v > 0 ? Math.round(v).toLocaleString() + '万円' : '0円'); }).join('／'));
+    });
+    html += '</tbody></table>';
+    document.getElementById('r-table').innerHTML = html;
+
     summaryText = [
       '【診断条件】65歳時点の年金月額：' + a.pension + '／受給開始年齢：' + a.age,
       '【試算結果】' + (start === 65
         ? '65歳（標準）から受給すると毎月 約' + man1(m) + '。60歳繰上げは約' + ageText(be60) + '、75歳繰り下げは約' + ageText(be75) + 'が損益分岐です。'
         : start + '歳から受給すると毎月 約' + man1(newM) + '（' + (start < 65 ? '減額率 −' : '増額率 +') + pct + '％）。65歳受給との損益分岐は約' + ageText(breakeven(start, r)) + 'です。'),
-      '（無料版の簡易試算：代表的な3択・税・社会保険料を引く前の額面ベース）'
-    ].join('\n');
+      '【年齢別・累計受給額（税・社会保険料を引く前）】'
+    ].concat(lines, ['（無料版の簡易試算：代表的な3択・額面ベース）']).join('\n');
 
-    var assume = '計算に使った値：65歳時点の月額 ' + m + '万円、受給開始 ' + start + '歳。税・社会保険料を引く前の額面です。';
+    var assume = '計算に使った値：65歳時点の月額 ' + m + '万円、受給開始 ' + start + '歳。税・社会保険料を引く前の額面です。色のついた数字がその年齢時点でいちばん多い受給パターンです。';
     if (a.pension.indexOf('16万円以上') !== -1) assume += '「月16万円以上」は16万円で計算しているため、実際はこれより高くなります。';
     if (start === 60) assume += '繰上げは一生減額され、取り消せません。障害年金・遺族年金など他の年金に影響する場合もあります。';
     document.getElementById('r-assume').textContent = assume;
@@ -113,7 +138,7 @@
   // 有料サービスのアンケート：回答を GA4 と Formspree に送る（メールアドレスは、後の登録時に回答と一緒に送る）
   var PLANS = {
     plan_1: '手取り目安レポート：受給開始年齢ごとに、額面から所得税・住民税・介護保険料・健康保険料を引いた「手取りの月額」を内訳つきで1枚にまとめます。',
-    plan_2: '自分の金額・年齢での試算表：年金月額を1,000円単位、受給開始年齢を60〜75歳の1か月単位で入力すると、60〜95歳までの累計受給額の比較表と損益分岐年齢を自分の数字で作ります。',
+    plan_2: '自分の金額・年齢での試算表：年金月額を1,000円単位、受給開始年齢を60〜75歳の1か月単位で入力すると、60〜95歳まで1歳ごとの累計受給額の比較表と損益分岐年齢を自分の数字で作ります。',
     plan_3: '受給プラン案とリマインド：生年月日と決めたい時期を登録すると、「いつまでに何を決めるか」をまとめた受給プラン案が届きます。決めたい時期が近づいたら、メールでお知らせします。',
     plan_4: '試算結果の保存・見返し：試した条件と結果をマイページに保存して、いつでも見返せます。条件を変えた試算と並べて比べることもできます。',
     none: '今の無料シミュレーションだけで十分（有料サービスは不要）'
