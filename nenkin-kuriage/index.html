@@ -15,20 +15,20 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>年金繰り下げ・繰上げの損益分岐点を1分で計算｜年金、何歳から？（無料）</title>
-<meta name="description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）を選ぶだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐点（何歳で逆転するか）、年齢別の累計受給額がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
+<meta name="description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）を選ぶだけで、繰り下げ・繰上げによる増減率と受給開始後の月額、65歳受給との損益分岐点（何歳で逆転するか）がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
 <link rel="canonical" href="https://showcase.p1st.app/nenkin-kuriage/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/nenkin-kuriage/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="年金繰り下げ・繰上げの損益分岐点を1分で計算｜年金、何歳から？（無料）">
-<meta property="og:description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）を選ぶだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐点（何歳で逆転するか）、年齢別の累計受給額がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
+<meta property="og:description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）を選ぶだけで、繰り下げ・繰上げによる増減率と受給開始後の月額、65歳受給との損益分岐点（何歳で逆転するか）がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
 <meta property="og:image" content="https://showcase.p1st.app/og/nenkin-kuriage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="年金繰り下げ・繰上げの損益分岐点を1分で計算｜年金、何歳から？（無料）">
-<meta name="twitter:description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）を選ぶだけで、繰り下げ・繰上げ後の月額と、65歳受給との損益分岐点（何歳で逆転するか）、年齢別の累計受給額がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
+<meta name="twitter:description" content="年金月額の目安と受給開始年齢（60歳・65歳・75歳）を選ぶだけで、繰り下げ・繰上げによる増減率と受給開始後の月額、65歳受給との損益分岐点（何歳で逆転するか）がその場でわかります。登録不要・無料。年金の請求・相談ではありません。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/nenkin-kuriage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,16 +207,11 @@
   .r-tax span{font-size:14px;color:var(--soft)}
   .choices.two{grid-template-columns:1fr 1fr}
   @media (max-width:820px){.choices.two{grid-template-columns:1fr}.r-rows li{flex-direction:column;gap:2px}}
-  .r-cmp{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
-  .r-cmp th,.r-cmp td{padding:8px 6px;border-bottom:1.5px solid var(--line);text-align:right}
-  .r-cmp th:first-child,.r-cmp td:first-child{text-align:left}
-  .r-cmp thead th{font-size:13px;color:var(--soft);font-weight:700}
-  .r-cmp td.win{font-weight:900;color:var(--violet-dark);background:var(--mint-tint)}
   .r-card p.r-big{font-size:26px;margin-bottom:8px}
   .r-big{font-size:34px;font-weight:900;line-height:1.3;color:var(--violet-dark)}
   .r-big small{font-size:16px;font-weight:700;color:var(--ink)}
   .choices.three{grid-template-columns:repeat(3,1fr)}
-  @media (max-width:820px){.choices.three{grid-template-columns:1fr 1fr}.r-cmp{font-size:13px}}
+  @media (max-width:820px){.choices.three{grid-template-columns:1fr 1fr}}
   .optin-sub{font-size:15px;color:var(--soft);margin-bottom:16px}
   .survey-q{font-size:16px;font-weight:700;margin-bottom:12px}
   label.opt-plan{display:flex;gap:12px;align-items:flex-start;width:100%;font-size:16px;font-weight:400;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
@@ -237,15 +232,14 @@
   .choices.ages{grid-template-columns:1fr 1fr}
   @media (max-width:820px){.choices.ages span{padding:13px 2px;font-size:15px}}
   .scope-note{font-size:14px;color:var(--soft);background:var(--violet-tint);border-radius:10px;padding:10px 14px;margin-bottom:18px;line-height:1.7}
-  .r-cmp th.sel,.r-cmp td.sel{box-shadow:inset 0 -2px 0 var(--violet)}
-  .r-cmp td.sel:not(.win){background:var(--violet-tint)}
   .choices.ages3{grid-template-columns:repeat(3,1fr)}
   .to-mail{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;text-align:center;font-weight:900;font-size:16px;line-height:1.5;text-decoration:none;color:var(--violet-dark);background:#fff;border:2px solid var(--violet);border-radius:12px;padding:10px 14px;margin:0 0 22px}
   .to-mail:hover{background:var(--violet-tint)}
-  .r-guide{font-size:14px;color:var(--soft);line-height:1.8;margin:6px 0 8px}
-  .r-guide .key{display:inline-block;padding:0 6px;font-weight:700;color:var(--ink)}
-  .r-guide .key.win{background:var(--mint-tint);border-radius:4px}
-  .r-guide .key.sel{box-shadow:inset 0 -2px 0 var(--violet)}
+  .r-more{background:var(--violet-tint);border-radius:12px;padding:14px 18px;margin:0 0 14px}
+  .r-more b{display:block;font-size:16px;margin-bottom:4px;color:var(--violet-dark)}
+  .r-more p{font-size:14.5px;line-height:1.8}
+  .opt-body .opt-scene{color:var(--violet-dark);font-weight:700;font-size:13.5px}
+  .opt-body .opt-scene::before{content:"使う場面：";font-weight:400;color:var(--soft)}
   #optin{scroll-margin-top:16px}
 </style>
 </head>
@@ -276,7 +270,7 @@
         <div class="row"><b>1. 増減率</b>繰り下げは1か月ごとに +0.7%（最大 +84%）、繰上げは −0.4%</div>
         <div class="row"><b>2. 受給開始後の月額</b>月額 × （1 ± 増減率）</div>
         <div class="row"><b>3. 損益分岐年齢</b><span class="tag">75歳開始：約86歳11か月</span></div>
-        <div class="row"><b>4. 累計受給額の比較</b>65歳受給と、年齢ごとに比べられます。</div>
+        <div class="row"><b>4. もっと詳しく（有料版）</b>手取りの目安や、自分の金額・年齢での試算表を受け取れます。</div>
       </div>
       <p class="caption">結果のイメージです。実際は回答によって変わります。</p>
     </div>
@@ -329,25 +323,26 @@
           <p id="r-msg"></p>
         </div>
         <ul class="r-rows" id="r-rows"></ul>
-        <a class="to-mail" href="#optin">有料サービスで欲しいものを選ぶ<span aria-hidden="true">↓</span></a>
-        <h4>累計受給額の比べ方（税・社会保険料を引く前）</h4>
-        <p class="r-guide">気になる年齢の行を横に見比べてください。<span class="key win">色付き</span>はその年齢時点で受給総額がいちばん多い受け取り方、<span class="key sel">下線</span>は選んだ受給開始年齢の列です。</p>
-        <div id="r-table"></div>
         <p class="r-assume" id="r-assume"></p>
+        <div class="r-more">
+          <b>無料版でわかるのは、ここまでです</b>
+          <p>無料版は、代表的な3択（月額帯・60／65／75歳）での額面ベースの簡易試算です。年齢別の累計受給額の比較、税・社会保険料を引いた手取りの目安、自分の金額・年齢での細かい試算、生年月日に合わせた受給プラン案やリマインド、結果の保存は有料版で扱います。</p>
+        </div>
+        <a class="to-mail" href="#optin">有料版で受け取れるものを見る<span aria-hidden="true">↓</span></a>
 
         <div class="optin" id="optin">
           <div id="step2">
-            <h4>より便利な機能を有料サービスで提供します。使ってみたいものはどれですか？</h4>
-            <p class="optin-sub">診断結果を見たうえで、近いものを選んでください（複数選択できます）。回答は、有料サービスの内容と価格を決める参考にします。</p>
+            <h4>有料版で受け取れるもの</h4>
+            <p class="optin-sub">今の結果をもとに、次のようなレポートや案内をお届けします。使ってみたいものを選んでください（複数選択できます）。回答は、提供する内容と価格を決める参考にします。</p>
             <form id="survey" action="https://formspree.io/f/xwlldlkb" method="POST">
               <input type="hidden" id="source" value="direct">
               <input type="hidden" id="h-pension">
               <input type="hidden" id="h-age">
               <input type="hidden" id="h-result">
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>税・社会保険料を引いた手取り試算</b><span>税金・社会保険料を差し引いた、手取りベースの目安を試算</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>細かい条件でのシミュレーション</b><span>無料の3択（金額・60/65/75歳）ではなく、細かい金額・年齢を指定して試算</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>生年月日・決める時期に合わせた個別化＆定期通知</b><span>生年月日や受給開始年齢を決める時期に合わせた、パーソナライズ案内と定期的な通知</span></span></label>
-              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>シミュレーション結果の保存</b><span>試算結果を保存して、いつでも見返せる</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_1"><span class="opt-body"><b>手取り目安レポート</b><span>受給開始年齢ごとに、額面から所得税・住民税・介護保険料・健康保険料を引いた「手取りの月額」を内訳つきで1枚にまとめます。</span><span class="opt-scene">「繰り下げて増えた分、税金や保険料も増えるのでは？」を確かめたいときに</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_2"><span class="opt-body"><b>自分の金額・年齢での試算表</b><span>年金月額を1,000円単位、受給開始年齢を60〜75歳の1か月単位で入力すると、60〜95歳までの累計受給額の比較表と損益分岐年齢を自分の数字で作ります。</span><span class="opt-scene">ねんきん定期便の金額そのままで、「68歳から」など3択にない年齢と比べたいときに</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_3"><span class="opt-body"><b>受給プラン案とリマインド</b><span>生年月日と決めたい時期を登録すると、「いつまでに何を決めるか」をまとめた受給プラン案が届きます。65歳になる3か月前など、検討や手続きの時期が近づいたらメールでお知らせします。</span><span class="opt-scene">まだ先の話だけれど、決め忘れや手続きの遅れを防ぎたいときに</span></span></label>
+              <label class="opt-plan"><input type="checkbox" name="plan" value="plan_4"><span class="opt-body"><b>試算結果の保存・見返し</b><span>試した条件と結果をマイページに保存して、いつでも見返せます。条件を変えた試算と並べて比べることもできます。</span><span class="opt-scene">夫婦や家族と相談するときに、画面を見せながら話したいときに</span></span></label>
               <label class="opt-plan"><input type="checkbox" name="plan" value="none"><span class="opt-body"><b>今の無料シミュレーションだけで十分（有料サービスは不要）</b></span></label>
               <div id="price-box" hidden>
                 <p class="survey-q">選んだ機能に払ってもよい上限の金額を、1つ選んでください。</p>
