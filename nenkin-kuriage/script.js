@@ -1,4 +1,4 @@
-// 年金、何歳から？：2問（代表的な3択）の回答から、選んだ受給開始年齢の増減率・月額と損益分岐年齢、60・70・80・90歳時点の累計比較を表示し、有料サービス案内のメール登録（Formspree）と、有料機能のニーズ調査を受け付ける
+// 年金、何歳から？：2問（代表的な3択）の回答から、選んだ受給開始年齢の増減率・月額と、60・70・80・90歳時点の累計比較を表示し（損益分岐年齢は有料版で扱う）、有料サービス案内のメール登録（Formspree）と、有料機能のニーズ調査を受け付ける
 (function () {
   'use strict';
 
@@ -22,14 +22,6 @@
   function man(v) { return Math.round(v).toLocaleString() + '万円'; }
   function man1(v) { return (Math.round(v * 10) / 10).toLocaleString() + '万円'; }
 
-  // 受給開始年齢 start・増減率 r の人が、65歳受給の人の累計に追いつく年齢
-  // (age-65) = (1+r)(age-start) を解く： age = ((1+r)*start - 65) / r
-  function breakeven(start, r) { return ((1 + r) * start - 65) / r; }
-  function ageText(x) {
-    var y = Math.floor(x), m = Math.ceil((x - y) * 12 - 1e-9);
-    if (m >= 12) { y += 1; m = 0; }
-    return y + '歳' + (m ? m + 'か月' : '');
-  }
   // age歳までの累計受給額（万円）
   function cum(monthly, start, age) { return age > start ? monthly * 12 * (age - start) : 0; }
 
@@ -40,36 +32,35 @@
     var r = rateOf(start);
     var newM = m * (1 + r);
     var pct = Math.round(Math.abs(r) * 1000) / 10;
-    var be60 = breakeven(60, rateOf(60)), be75 = breakeven(75, rateOf(75));
 
     if (start === 65) {
       document.getElementById('r-big').innerHTML = '65歳から受給すると、毎月が<br>約' + man1(m) + '<small>（標準：増減なし）</small>';
       document.getElementById('r-msg').textContent =
-        '65歳は標準の受給開始年齢です。60歳に繰り上げると月額は' + Math.round(Math.abs(rateOf(60)) * 100) + '％少なくなり、65歳受給が約' + ageText(be60) + 'で追いつきます。' +
-        '75歳まで繰り下げると月額は' + Math.round(rateOf(75) * 100) + '％増え、約' + ageText(be75) + 'で65歳受給を追い抜きます。';
+        '65歳は標準の受給開始年齢です。60歳に繰り上げると月額は' + Math.round(Math.abs(rateOf(60)) * 100) + '％少なくなり、75歳まで繰り下げると' + Math.round(rateOf(75) * 100) + '％増えます。' +
+        'どれが受給総額で多くなるかは、何歳まで受け取るかで変わります。累計が入れ替わる年齢（損益分岐年齢）は、有料版でお知らせします。';
       document.getElementById('r-rows').innerHTML =
         '<li><span>増減率</span><b>±0％</b></li>' +
         '<li><span>月額／年額</span><b>' + man1(m) + ' ／ ' + man(m * 12) + '</b></li>' +
-        '<li><span>損益分岐年齢（65歳受給と累計が入れ替わる年齢）</span><b>60歳繰上げ 約' + ageText(be60) + '／75歳繰り下げ 約' + ageText(be75) + '</b></li>';
+        '<li><span>損益分岐年齢（65歳受給と累計が入れ替わる年齢）</span><b>有料版でお知らせ</b></li>';
     } else {
-      var early = start < 65, be = breakeven(start, r), months = Math.abs(start - 65) * 12;
+      var early = start < 65, months = Math.abs(start - 65) * 12;
       if (early) {
         document.getElementById('r-big').innerHTML =
           start + '歳から受給すると、毎月が<br>約' + man1(newM) + 'に減ります<small>（65歳受給より −' + man1(m - newM) + '）</small>';
         document.getElementById('r-msg').textContent =
-          '早く受け取れる分、月額は一生' + pct + '％少なくなります。65歳受給の累計額が約' + ageText(be) + 'で追いつくため、それより長生きする場合は65歳受給のほうが受給総額は多くなります。' +
-          '一方、' + ageText(be) + 'より前に受給が終わる場合は、繰上げのほうが多くなります。';
+          '早く受け取れる分、月額は一生' + pct + '％少なくなります。長生きするほど65歳受給との累計の差は縮まり、ある年齢で65歳受給に追いつかれます。' +
+          '何歳で追いつかれるか（損益分岐年齢）は、有料版でお知らせします。';
       } else {
         document.getElementById('r-big').innerHTML =
           start + '歳から受給すると、毎月が<br>約' + man1(newM) + '<small>（65歳受給より +' + man1(newM - m) + '）</small>';
         document.getElementById('r-msg').textContent =
-          '65歳受給の累計額を「約' + ageText(be) + '」で追い抜き、それより長生きするほど受給総額がおトクになります。' +
-          '一方、' + ageText(be) + 'より前に受給が終わる場合は、65歳受給のほうが多くなります。';
+          '受け取り始めが遅い分、はじめは65歳受給より累計が少なくなりますが、長生きするほど差は縮まり、ある年齢で65歳受給を追い抜きます。' +
+          '何歳で追い抜くか（損益分岐年齢）は、有料版でお知らせします。';
       }
       document.getElementById('r-rows').innerHTML =
         '<li><span>' + (early ? '減額率（' + months + 'か月 × 0.4％）' : '増額率（' + months + 'か月 × 0.7％）') + '</span><b>' + (early ? '−' : '+') + pct + '％</b></li>' +
         '<li><span>' + (early ? '減額後' : '増額後') + 'の月額／年額</span><b>' + man1(newM) + ' ／ ' + man(newM * 12) + '</b></li>' +
-        '<li><span>損益分岐年齢（65歳受給と累計が入れ替わる年齢）</span><b>約' + ageText(be) + '</b></li>';
+        '<li><span>損益分岐年齢（65歳受給と累計が入れ替わる年齢）</span><b>有料版でお知らせ</b></li>';
     }
 
     // 累計の比較表：60歳繰上げ・65歳（標準）・75歳繰り下げの3列。選んだ年齢の列に印をつける
@@ -93,8 +84,8 @@
     summaryText = [
       '【診断条件】65歳時点の年金月額：' + a.pension + '／受給開始年齢：' + a.age,
       '【試算結果】' + (start === 65
-        ? '65歳（標準）から受給すると毎月 約' + man1(m) + '。60歳繰上げは約' + ageText(be60) + '、75歳繰り下げは約' + ageText(be75) + 'が損益分岐です。'
-        : start + '歳から受給すると毎月 約' + man1(newM) + '（' + (start < 65 ? '減額率 −' : '増額率 +') + pct + '％）。65歳受給との損益分岐は約' + ageText(breakeven(start, r)) + 'です。'),
+        ? '65歳（標準）から受給すると毎月 約' + man1(m) + '（増減なし）。'
+        : start + '歳から受給すると毎月 約' + man1(newM) + '（' + (start < 65 ? '減額率 −' : '増額率 +') + pct + '％）。'),
       '【年齢別・累計受給額（税・社会保険料を引く前）】'
     ].concat(lines, ['（無料版の簡易試算：代表的な3択・額面ベース）']).join('\n');
 
@@ -106,8 +97,8 @@
     document.getElementById('h-pension').value = a.pension;
     document.getElementById('h-age').value = a.age;
     document.getElementById('h-result').value = start === 65
-      ? '65歳（標準）：月' + man1(m) + '／60歳繰上げ 約' + ageText(be60) + '・75歳繰り下げ 約' + ageText(be75)
-      : start + '歳開始：月' + man1(newM) + '／損益分岐 約' + ageText(breakeven(start, r));
+      ? '65歳（標準）：月' + man1(m) + '（増減なし）'
+      : start + '歳開始：月' + man1(newM) + '（' + (start < 65 ? '−' : '+') + pct + '％）';
   }
 
   form.addEventListener('submit', function (e) {
