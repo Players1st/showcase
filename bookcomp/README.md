@@ -22,4 +22,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - `.js-open-app` を付けたリンクは `app/` へ移動し、`utm_*`・`gclid`・`fbclid` を引き継ぐ
 - クリックで `open_app`（`link_location`: `hero` / `pricing` / `bottom`）を送る
 - `scroll_75` は `../js/lp-events.js` が送る
-- アプリ側（`app/`）には GA4 のタグがない。アプリの閲覧や事前登録は計測されない
+- アプリ側（`app/`）も同じ GA4 プロパティに送る。イベントには `lp=bookcomp_app` が付く。一覧は `Players1st/book-comp` の README
