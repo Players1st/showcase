@@ -360,7 +360,10 @@
   .doc-finding{ background: var(--navy-900); color:#fff; font-size:12.5px; padding:9px 14px; border-radius:6px; margin-top:10px; }
   .doc-finding b{ color:#F3D08F; margin-right:10px; }
 
-  .viewpoints{ margin-top:40px; }
+  .viewpoints, .reviewer{ margin-top:40px; }
+  .reviewer{ border-left:3px solid var(--navy-500); padding-left:18px; max-width:760px; }
+  .reviewer h3{ font-size:17px; margin:0 0 6px; color: var(--navy-950); }
+  .reviewer p{ font-size:14.5px; margin:0; }
   .viewpoints h3{ font-size:17px; margin:0 0 14px; color: var(--navy-950); }
   .viewpoints ul{ list-style:none; margin:0 0 16px; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
   .viewpoints li{ font-size:14px; font-weight:700; color: var(--navy-900); background: var(--paper); border:1px solid var(--line); border-radius:4px; padding:7px 14px; }
@@ -421,6 +424,9 @@
   .reg-form .form-note, .form-thanks .ft-sub{ color: rgba(255,255,255,0.72); }
   .form-thanks:focus{ outline:none; }
 
+  @media (max-width: 1160px){
+    h1{ font-size:31px; }
+  }
   @media (max-width: 980px){
     h1{ font-size:30px; }
     .flow-list{ grid-template-columns:1fr 1fr; }
@@ -454,7 +460,7 @@
       </div>
       ミツモリスト
     </div>
-    <a href="#apply" class="nav-cta">申し込む</a>
+    <a href="#apply" class="nav-cta" data-placement="header">申し込む</a>
   </div>
 </header>
 
@@ -466,7 +472,7 @@
       <p class="sub">開発会社から受け取った見積書の内訳や前提条件を確認し、追加費用につながりやすい曖昧な点や、発注前に聞いておくべき質問をまとめたレビューをお届けします。</p>
       <div class="hero-price">1件 <b>9,800円</b><span>（税込）</span></div>
       <div class="hero-ctas">
-        <a href="#apply" class="btn-primary">9,800円の見積レビューを申し込む</a>
+        <a href="#apply" class="btn-primary" data-placement="hero">9,800円の見積レビューを申し込む</a>
         <a href="#sample" class="btn-ghost">レポート見本を見る</a>
       </div>
       <p class="hero-note">お申し込み後、受付条件を確認し、お支払い方法をご案内します。お申し込みの時点では決済されません。</p>
@@ -565,6 +571,11 @@
       </ul>
       <p>見積書から読み取れないことは「不明」と記載します。金額が高いか安いかの断定、契約の法的な評価、開発の成功や費用削減の保証はしません。</p>
     </div>
+
+    <div class="reviewer">
+      <h3>レビューを行う会社</h3>
+      <p>企業向けのソフトウェア開発と、プロジェクトマネージャー育成のコーチングを行う<a href="https://company.p1st.app" target="_blank" rel="noopener">株式会社プレイヤーズファースト</a>が、開発とプロジェクトマネジメントの知見をもとにレビューします。</p>
+    </div>
   </div>
 </section>
 
@@ -649,7 +660,7 @@
         <div><dt>お支払い</dt><dd>クレジットカード（Stripe）</dd></div>
         <div><dt>返金</dt><dd>レビュー着手前のキャンセルと、当社の都合で提供できない場合は全額返金します<small>着手後および納品後の、お客様のご都合による返金はお受けできません</small></dd></div>
       </dl>
-      <a href="#apply" class="btn-primary">9,800円の見積レビューを申し込む</a>
+      <a href="#apply" class="btn-primary" data-placement="pricing">9,800円の見積レビューを申し込む</a>
     </div>
   </div>
 </section>
@@ -680,7 +691,7 @@
       <p>1件 9,800円（税込）。内容を確認後、お支払い方法をメールでご案内します。お申し込みの時点では決済されません。</p>
     </div>
 
-    <form class="reg-form" id="regForm">
+    <form class="reg-form" id="regForm" action="https://formspree.io/f/xqereyqg" method="POST">
       <input type="hidden" name="_subject" value="【ミツモリスト】有料見積レビューの申込み">
       <input type="hidden" name="form_type" value="paid_review">
       <input type="hidden" name="price" value="9800円（税込）">
@@ -777,11 +788,13 @@
   regForm.querySelectorAll('select').forEach(function(sel){
     const note = document.getElementById(sel.id + 'Note');
     if (!note) return;
-    sel.addEventListener('change', function(){
+    function check(){
       const msg = sel.selectedOptions[0].dataset.out || '';
       sel.setCustomValidity(msg);
       note.textContent = msg;
-    });
+    }
+    sel.addEventListener('change', check);
+    window.addEventListener('pageshow', check); // the browser may restore earlier choices
   });
 
   regForm.addEventListener('submit', function(e){
@@ -793,7 +806,7 @@
     btn.textContent = '送信中...';
     formError.textContent = '';
 
-    fetch('https://formspree.io/f/xqereyqg', {
+    fetch(regForm.action, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
       body: new FormData(regForm)
