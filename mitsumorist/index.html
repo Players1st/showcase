@@ -15,21 +15,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<title>ミツモリスト｜その見積もり、相場のどこにいますか？</title>
-<meta name="description" content="見積書をアップロードするだけで、AIが工数・単価・記載漏れを診断。数百万〜数千万円の発注でも、技術的妥当性を確認できないまま承認してしまう課題を解決します。">
+<title>システム開発の見積レビュー・第三者チェック｜ミツモリスト</title>
+<meta name="description" content="発注前に開発見積書の内訳、範囲、追加費用リスクを確認。開発会社への質問リストをレポートで提供。">
 <link rel="canonical" href="https://showcase.p1st.app/mitsumorist/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://showcase.p1st.app/mitsumorist/">
 <meta property="og:site_name" content="P1st Startup Showcase">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="ミツモリスト｜その見積もり、相場のどこにいますか？">
-<meta property="og:description" content="見積書をアップロードするだけで、AIが工数・単価・記載漏れを診断。数百万〜数千万円の発注でも、技術的妥当性を確認できないまま承認してしまう課題を解決します。">
+<meta property="og:title" content="システム開発の見積レビュー・第三者チェック｜ミツモリスト">
+<meta property="og:description" content="発注前に開発見積書の内訳、範囲、追加費用リスクを確認。開発会社への質問リストをレポートで提供。">
 <meta property="og:image" content="https://showcase.p1st.app/og/mitsumorist.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ミツモリスト｜その見積もり、相場のどこにいますか？">
-<meta name="twitter:description" content="見積書をアップロードするだけで、AIが工数・単価・記載漏れを診断。数百万〜数千万円の発注でも、技術的妥当性を確認できないまま承認してしまう課題を解決します。">
+<meta name="twitter:title" content="システム開発の見積レビュー・第三者チェック｜ミツモリスト">
+<meta name="twitter:description" content="発注前に開発見積書の内訳、範囲、追加費用リスクを確認。開発会社への質問リストをレポートで提供。">
 <meta name="twitter:image" content="https://showcase.p1st.app/og/mitsumorist.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,12 +159,6 @@
     font-size: 14px; color: var(--ink-soft); text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .hero-meta{
-    display:flex; gap:22px; flex-wrap:wrap;
-    font-size: 13px; color: var(--ink-soft);
-  }
-  .hero-meta span{ display:flex; align-items:center; gap:6px; }
-  .hero-meta svg{ width:14px; height:14px; color: var(--navy-700); flex-shrink:0; }
 
   /* ---------- signature: document scan mock ---------- */
   .doc-mock{
@@ -196,27 +190,6 @@
   .doc-line.flag{ background: var(--amber-bg); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; border-bottom-color: transparent;}
   .doc-line.flag .label{ color: #7A4C09; font-weight: 700; }
 
-  .tag-callout{
-    position: absolute;
-    background: var(--navy-900); color:#fff;
-    font-size: 12px; font-weight:700;
-    padding: 8px 12px; border-radius: 6px;
-    line-height:1.4; max-width: 190px;
-    box-shadow: 0 10px 24px -8px rgba(15,41,66,0.5);
-  }
-  .tag-callout::after{
-    content:''; position:absolute; width:10px; height:10px;
-    background: var(--navy-900); transform: rotate(45deg);
-  }
-  .tag-1{ top: 42%; right: -14%; }
-  .tag-1::after{ left:-4px; top: 14px; }
-  .tag-2{ bottom: 6%; right: -10%; }
-  .tag-2::after{ left:-4px; top: 14px; }
-
-  @media (max-width: 980px){
-    .tag-callout{ position:static; max-width:none; margin-top:10px; }
-    .tag-callout::after{ display:none; }
-  }
 
   /* ---------- section shared ---------- */
   section{ padding: 88px 0; }
@@ -276,18 +249,10 @@
   .step.s3 .num{ color: var(--teal); }
   .step h3{ font-size:17px; font-weight:700; margin:0 0 10px; color: var(--navy-950); }
   .step p{ font-size: 13.8px; color: var(--ink-soft); margin:0; }
-  .step-arrow{
-    position:absolute; right:-13px; top:50%; transform:translateY(-50%);
-    width: 26px; height:26px; background:#fff; border:1px solid var(--line);
-    border-radius:50%; display:flex; align-items:center; justify-content:center;
-    z-index:2;
-  }
-  .step-arrow svg{ width:12px; height:12px; color: var(--navy-700);}
   @media (max-width: 860px){
     .process-grid{ grid-template-columns: 1fr; }
     .step{ border-right:none; border-bottom:1px solid var(--line); }
     .step:last-child{ border-bottom:none; }
-    .step-arrow{ display:none; }
   }
 
   /* ---------- demo: sample + registration ---------- */
@@ -295,45 +260,6 @@
   .demo .section-head p{ color: rgba(255,255,255,0.65); }
   .demo .section-head h2{ color:#fff; }
   .demo .eyebrow{ background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color:#CFE0EC; }
-
-  .sample-area{ margin-top: 8px; }
-
-  .result-panel{
-    max-width: 560px;
-    background: #fff; color: var(--ink);
-    border-radius: 8px; padding: 0;
-    overflow:hidden;
-  }
-  .result-head{
-    display:flex; justify-content:space-between; align-items:center;
-    padding: 18px 24px; border-bottom: 1px solid var(--line-soft);
-    background: var(--paper);
-  }
-  .result-head .fname{ font-weight:700; font-size:14px; display:flex; gap:8px; align-items:center;}
-  .result-head .fname svg{ width:16px; height:16px; color: var(--navy-700);}
-  .result-head .score{
-    font-family: var(--serif-num); font-weight:700; font-size:13px;
-    background: var(--amber-bg); color:#7A4C09; padding:4px 10px; border-radius: 999px;
-    border: 1px solid var(--amber-line);
-  }
-  .result-body{ padding: 22px 24px 26px; }
-  .result-item{ display:flex; gap:14px; padding: 14px 0; border-bottom:1px solid var(--line-soft); }
-  .result-item:last-child{ border-bottom:none; }
-  .result-item .ri-icon{ width:26px; height:26px; border-radius:6px; background: var(--amber-bg); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
-  .result-item .ri-icon svg{ width:14px; height:14px; color:#7A4C09; }
-  .result-item .ri-text{ font-size:13.8px; }
-  .result-item .ri-text b{ color: var(--navy-950); }
-  .result-note{ font-size:12.5px; color: var(--ink-soft); padding: 14px 24px; border-top:1px dashed var(--line); background: var(--paper); }
-
-  .reg-block{
-    max-width: 560px;
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 1px dashed rgba(255,255,255,0.18);
-  }
-  .reg-block-head{ margin-bottom: 20px; }
-  .reg-block-title{ font-size: 18px; font-weight:900; color:#fff; margin-bottom:8px; }
-  .reg-block-head p{ font-size: 13.8px; color: rgba(255,255,255,0.6); margin:0; }
 
   .reg-form{
     max-width: 520px;
@@ -378,24 +304,10 @@
   .form-thanks .ft-sub{ font-size:13.5px; color: rgba(255,255,255,0.6); }
 
   /* ---------- pricing ---------- */
-  .price-grid{
-    display:grid; grid-template-columns: 1fr 1fr; gap: 20px;
-  }
   .price-card{
     border: 1px solid var(--line); border-top: 3px solid var(--teal);
     border-radius: 8px; padding: 32px 28px;
     background:#fff;
-  }
-  .price-card.featured{
-    border-color: var(--navy-900); border-top: 3px solid var(--amber);
-    box-shadow: 0 20px 44px -24px rgba(15,41,66,0.35);
-    position:relative;
-  }
-  .price-card.featured::before{
-    content: 'よく選ばれています';
-    position:absolute; top:-13px; left:28px;
-    background: var(--navy-900); color:#fff;
-    font-size:11px; font-weight:700; padding:4px 12px; border-radius:999px;
   }
   .price-card h3{ font-size:16px; font-weight:700; margin:0 0 6px; color: var(--navy-950);}
   .price-card .price{
@@ -403,28 +315,7 @@
     color: var(--navy-950); margin: 14px 0 4px;
   }
   .price-card .price span{ font-size:14px; color: var(--ink-soft); font-weight:500; font-family:'Zen Kaku Gothic New', sans-serif;}
-  .price-card .desc{ font-size:13.5px; color: var(--ink-soft); margin-bottom:22px; }
-  .price-list{ list-style:none; padding:0; margin:0 0 26px; }
-  .price-list li{
-    font-size: 13.8px; padding: 9px 0; border-bottom:1px solid var(--line-soft);
-    display:flex; gap:10px; align-items:flex-start;
-  }
-  .price-list li:last-child{ border-bottom:none; }
-  .price-list li svg{ width:15px; height:15px; color: var(--teal); flex-shrink:0; margin-top:2px;}
-  .price-card.featured .price-list li svg{ color: var(--amber); }
   .price-card .btn-primary{ width:100%; justify-content:center; }
-  .price-card.plain .btn-primary{ background:#fff; color: var(--navy-900); border:1px solid var(--navy-900);}
-  .price-card.plain .btn-primary:hover{ background: var(--paper); }
-
-  /* ---------- final cta ---------- */
-  .final-cta{
-    background: var(--paper);
-    border-top:1px solid var(--line-soft);
-    text-align:center;
-    padding: 96px 0;
-  }
-  .final-cta h2{ font-size:28px; margin-bottom:14px; }
-  .final-cta p{ color: var(--ink-soft); margin-bottom:34px; }
 
   /* ---------- footer ---------- */
   footer{
@@ -449,16 +340,106 @@
     font-size: 10.5px; font-weight:700; padding:2px 7px; border-radius:3px;
     background: #FCE9E9; color:#B03B3B; margin-left:6px; vertical-align: middle;
   }
-  .opt-badge{
-    font-size: 10.5px; font-weight:700; padding:2px 7px; border-radius:3px;
-    background: var(--line-soft); color: var(--ink-soft); margin-left:6px; vertical-align: middle;
-  }
 
   @media (max-width: 980px){
     .hero-grid{ grid-template-columns:1fr; }
     h1{ font-size: 32px; }
     .prob-grid{ grid-template-columns:1fr; }
-    .price-grid{ grid-template-columns:1fr; }
+  }
+  /* ---------- paid review (#234) ---------- */
+  h1{ font-size: 35px; }
+  .nobr{ display:inline-block; }
+  .hero-price{ font-size:16px; font-weight:700; color: var(--navy-950); margin: 0 0 18px; }
+  .hero-price b{ font-size:32px; font-weight:900; margin-left:4px; }
+  .hero-price span{ font-size:14px; color: var(--ink-soft); }
+  .hero .hero-ctas{ margin-bottom:14px; }
+  .hero-note{ font-size:13px; color: var(--ink-soft); margin:0 0 18px; }
+  .hero-points{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; font-weight:700; color: var(--navy-700); }
+  .hero-points li::before{ content:'✓'; margin-right:6px; }
+  .doc-line.total .label, .doc-line.total .val{ font-weight:700; color: var(--navy-950); }
+  .doc-finding{ background: var(--navy-900); color:#fff; font-size:12.5px; padding:9px 14px; border-radius:6px; margin-top:10px; }
+  .doc-finding b{ color:#F3D08F; margin-right:10px; }
+
+  .viewpoints{ margin-top:40px; }
+  .viewpoints h3{ font-size:17px; margin:0 0 14px; color: var(--navy-950); }
+  .viewpoints ul{ list-style:none; margin:0 0 16px; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+  .viewpoints li{ font-size:14px; font-weight:700; color: var(--navy-900); background: var(--paper); border:1px solid var(--line); border-radius:4px; padding:7px 14px; }
+  .viewpoints small{ font-weight:500; color: var(--ink-soft); }
+  .viewpoints p{ font-size:14px; color: var(--ink-soft); margin:0; max-width:760px; }
+
+  .sample, .pricing{ background: var(--paper); }
+  .sample .section-head{ margin-bottom:32px; }
+  #sample, #pricing, #apply{ scroll-margin-top: 60px; }
+  .report{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:32px; box-shadow:0 20px 44px -28px rgba(15,41,66,0.35); }
+  .report-notice{ background: var(--amber-bg); border:1px solid var(--amber-line); color:#7A4C09; font-size:14px; font-weight:700; border-radius:4px; padding:12px 16px; margin:0 0 28px; }
+  .report h3{ font-size:16.5px; color: var(--navy-950); margin:32px 0 12px; }
+  .report-notice + h3{ margin-top:0; }
+  .report-sum{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0; }
+  .report-sum div{ border:1px solid var(--line); border-radius:6px; padding:16px 18px; }
+  .report-sum dt{ font-size:13px; color: var(--ink-soft); }
+  .report-sum dd{ margin:0; font-size:21px; font-weight:900; color: var(--navy-950); }
+  .report-sum small{ display:block; font-size:12.5px; font-weight:500; color: var(--ink-soft); }
+  .report-small{ font-size:12.5px; color: var(--ink-soft); margin:10px 0 0; }
+  .report-text{ font-size:14px; margin:0; }
+  .report-table{ width:100%; border-collapse:collapse; font-size:14px; }
+  .report-table th{ text-align:left; font-size:12.5px; color: var(--ink-soft); background: var(--paper); padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .report-table td{ padding:14px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+  .report-table td:nth-child(2){ font-weight:700; }
+  .prio{ display:inline-block; font-size:12px; font-weight:700; padding:1px 10px; border-radius:3px; border:1px solid; }
+  .prio.high{ color:#983337; background: var(--rose-bg); border-color: var(--rose-line); }
+  .prio.mid{ color:#7A4C09; background: var(--amber-bg); border-color: var(--amber-line); }
+
+  .flow-list{ list-style:none; counter-reset:flow; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .flow-list li{ counter-increment:flow; border-top:3px solid var(--navy-500); padding-top:16px; }
+  .flow-list li::before{ content:counter(flow); font-family: var(--serif-num); font-size:20px; font-weight:700; color: var(--navy-700); }
+  .flow-list h3{ font-size:16px; margin:4px 0 8px; color: var(--navy-950); }
+  .flow-list p{ font-size:14px; color: var(--ink-soft); margin:0; }
+
+  .price-card.single{ max-width:680px; border-top-color: var(--amber); }
+  .price-card.single .price{ font-family:inherit; font-weight:900; margin:6px 0 18px; }
+  .terms{ margin:0 0 26px; font-size:14px; }
+  .terms div{ display:grid; grid-template-columns:88px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line-soft); }
+  .terms dt{ font-weight:700; color: var(--navy-950); }
+  .terms dd{ margin:0; }
+  .terms small{ display:block; font-size:12.5px; color: var(--ink-soft); }
+
+  .faq-list{ max-width:800px; border-top:1px solid var(--line); }
+  .faq-list details{ border-bottom:1px solid var(--line); }
+  .faq-list summary{ cursor:pointer; font-size:15.5px; font-weight:700; color: var(--navy-950); padding:18px 4px; }
+  .faq-list p{ font-size:14.5px; color: var(--ink-soft); margin:0; padding:0 4px 20px; }
+
+  .form-row select{ width:100%; font-family:inherit; font-size:16px; color: var(--ink); padding:11px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:#fff; }
+  .form-row input{ font-size:16px; }
+  .form-row select:focus{ outline:2px solid #7FB2D6; outline-offset:1px; }
+  .out-note, .form-error{ font-size:13.5px; font-weight:700; color:#F3D08F; margin:8px 0 0; }
+  .out-note:empty, .form-error:empty{ display:none; }
+  .check-row{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color: rgba(255,255,255,0.9); margin-bottom:16px; cursor:pointer; }
+  .check-row input{ width:18px; height:18px; margin:3px 0 0; flex-shrink:0; }
+  .reg-form .btn-primary{ background:#fff; color: var(--navy-950); width:100%; justify-content:center; margin-top:8px; }
+  .reg-form .btn-primary:hover{ background:#DCE9F2; }
+  .reg-form .btn-primary:disabled{ opacity:.6; cursor:default; }
+  .reg-form .form-note, .form-thanks .ft-sub{ color: rgba(255,255,255,0.72); }
+  .form-thanks:focus{ outline:none; }
+
+  @media (max-width: 980px){
+    h1{ font-size:30px; }
+    .flow-list{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 640px){
+    section{ padding:60px 0; }
+    .hero{ padding:40px 0 56px; }
+    h1{ font-size:min(28px, 6.1vw); }
+    h2{ font-size:21px; }
+    .section-head{ margin-bottom:32px; }
+    .hero .btn-primary{ width:100%; justify-content:center; }
+    .flow-list, .report-sum{ grid-template-columns:1fr; }
+    .report, .reg-form, .price-card.single{ padding:22px 18px; }
+    .btn-primary{ padding:15px 14px; }
+    .report-table thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .report-table, .report-table tbody, .report-table tr, .report-table td{ display:block; }
+    .report-table tr{ border:1px solid var(--line); border-radius:6px; padding:12px 14px; margin-bottom:12px; }
+    .report-table td{ border:none; padding:4px 0; }
+    .report-table td::before{ content:attr(data-label); display:block; font-size:12px; font-weight:500; color: var(--ink-soft); }
   }
 </style>
 <style>.foot-links,.footer-links,div[style="display:flex; gap:20px;"]{flex-wrap:wrap}.foot-links a,.footer-links a,div[style="display:flex; gap:20px;"] a{white-space:nowrap}</style>
@@ -473,51 +454,45 @@
       </div>
       ミツモリスト
     </div>
-    <a href="#demo" class="nav-cta">サンプルを見る</a>
+    <a href="#apply" class="nav-cta">申し込む</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><span class="dot"></span>見積もり妥当性AI診断（先行登録受付中）</div>
-      <h1>その見積もり、<br><span class="accent">相場のどこ</span>にいますか？</h1>
-      <p class="sub">PDFをアップロードするだけで、AIが工数・単価・記載漏れを診断するサービスを準備中です。先行登録いただいた方から、正式リリース時に無料診断をご案内します。</p>
+      <div class="eyebrow"><span class="dot"></span>システム開発の見積レビュー</div>
+      <h1>そのシステム開発の見積もり、<br>発注前に<span class="accent">第三者の目</span>で<span class="nobr">チェックしませんか？</span></h1>
+      <p class="sub">開発会社から受け取った見積書の内訳や前提条件を確認し、追加費用につながりやすい曖昧な点や、発注前に聞いておくべき質問をまとめたレビューをお届けします。</p>
+      <div class="hero-price">1件 <b>9,800円</b><span>（税込）</span></div>
       <div class="hero-ctas">
-        <a href="#demo" class="btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 18v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          診断結果サンプルを見る
-        </a>
-        <a href="#process" class="btn-ghost">仕組みを見る</a>
+        <a href="#apply" class="btn-primary">9,800円の見積レビューを申し込む</a>
+        <a href="#sample" class="btn-ghost">レポート見本を見る</a>
       </div>
-      <div class="hero-meta">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z" stroke="currentColor" stroke-width="1.6"/></svg>
-          サンプル閲覧・登録どちらも30秒
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          リリース時に先着でご案内
-        </span>
-      </div>
+      <p class="hero-note">お申し込み後、受付条件を確認し、お支払い方法をご案内します。お申し込みの時点では決済されません。</p>
+      <ul class="hero-points">
+        <li>AI分析＋担当者による品質確認</li>
+        <li>オンラインで完結</li>
+        <li>開発会社の紹介・発注代行はしません</li>
+      </ul>
     </div>
 
     <div class="doc-mock">
       <div class="doc-head">
         <div class="fname">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/></svg>
-          御見積書_2026_v3.pdf
+          御見積書
         </div>
-        <div class="badge">解析中…</div>
+        <div class="badge">架空の例・税別</div>
       </div>
-      <div class="doc-line"><span class="label">要件定義・設計</span><span class="val">¥2,400,000</span></div>
-      <div class="doc-line flag"><span class="label">開発工数一式</span><span class="val">¥6,800,000</span></div>
-      <div class="doc-line"><span class="label">テスト・QA</span><span class="val">¥1,200,000</span></div>
-      <div class="doc-line flag"><span class="label">保守運用（月額）</span><span class="val">¥350,000</span></div>
-      <div class="doc-line"><span class="label">合計</span><span class="val">¥10,750,000</span></div>
+      <div class="doc-line"><span class="label">要件定義</span><span class="val">¥2,400,000</span></div>
+      <div class="doc-line flag"><span class="label">開発一式</span><span class="val">¥6,800,000</span></div>
+      <div class="doc-line flag"><span class="label">テスト</span><span class="val">¥1,200,000</span></div>
+      <div class="doc-line total"><span class="label">初期費用 合計</span><span class="val">¥10,400,000</span></div>
+      <div class="doc-line flag"><span class="label">保守（月額・初期費用とは別）</span><span class="val">¥350,000</span></div>
 
-      <div class="tag-callout tag-1">「一式」表記で内訳が不明。工数根拠の開示を要求できます</div>
-      <div class="tag-callout tag-2">類似規模の中央値より約18%高め</div>
+      <div class="doc-finding"><b>開発一式</b>対象となる機能と、含まない範囲が不明です</div>
+      <div class="doc-finding"><b>テスト</b>受入基準と、修正対応の範囲が不明です</div>
     </div>
   </div>
 </section>
@@ -526,178 +501,248 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">よくある状況</div>
-      <h2>「高いかもしれないが、確認する手段がない」</h2>
-      <p>数百万〜数千万円の発注でも、技術的妥当性のチェックが属人的な感覚か、ベンダーへの丸投げになっていませんか。</p>
+      <h2>見積書を受け取ったものの、このまま発注してよいか判断できない</h2>
+      <p>見積書をすでにお持ちで、発注や稟議の前に確認したい企業のご担当者向けのサービスです。</p>
     </div>
     <div class="prob-grid">
       <div class="prob-card c-rose">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 9h.01M15 9h.01M8 15s1.5 2 4 2 4-2 4-2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/></svg>
         </div>
-        <h3>内訳が読み解けない</h3>
-        <p>「一式」表記や専門用語が並び、何にいくらかかっているのか判断できないまま承認してしまう。</p>
+        <h3>「一式」の中身が分からない</h3>
+        <p>「一式」と書かれた費用に、何がどこまで含まれているのか読み取れない。</p>
       </div>
       <div class="prob-card c-amber">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
         </div>
-        <h3>相見積もりを取る時間がない</h3>
-        <p>3社以上の比較が推奨されると分かっていても、案件のたびにその時間を確保するのは現実的でない。</p>
+        <h3>あとから費用が増えないか不安</h3>
+        <p>テストや保守、仕様変更時の追加費用の条件に抜けがないか、自信が持てない。</p>
       </div>
       <div class="prob-card c-teal">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-4a4 4 0 100-8 4 4 0 000 8zm6 4a4 4 0 00-4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <h3>社内に頼みにくい</h3>
-        <p>レビューできるエンジニアが社内にいても、忙しい相手に頼むのは気が引けて、そのまま承認へ。</p>
+        <h3>何を質問すればよいか分からない</h3>
+        <p>社内に相談できる技術者がおらず、開発会社に何を確かめるべきか整理できない。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="process">
+<section id="deliverables">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">使い方</div>
-      <h2>3ステップで、相場との位置づけが分かる</h2>
-      <p>見積書を用意するだけ。アカウント登録も、ヒアリングも不要です。<br>※現在開発中のサービスです。先行登録いただいた方から順にご案内します。</p>
+      <div class="eyebrow">お届けするもの</div>
+      <h2>発注前の確認に、そのまま使えるレポート</h2>
+      <p>次の3つをまとめたPDFをお届けします。</p>
     </div>
     <div class="process-grid">
       <div class="step s1">
-        <span class="num">01</span>
-        <h3>見積書をアップロード</h3>
-        <p>PDF・Excelの見積書をそのままドラッグ&ドロップ。ページ数や様式は問いません。</p>
-        <div class="step-arrow"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>見積構成の要約</h3>
+        <p>対象範囲と前提条件、初期費用と月額などの継続費用を分けて整理します。</p>
       </div>
       <div class="step s2">
-        <span class="num">02</span>
-        <h3>AIが工数・単価・記載を解析</h3>
-        <p>相場との位置づけと、前提条件や根拠の記載漏れといった見積書自体のリスクを検出します。</p>
-        <div class="step-arrow"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>確認が必要な項目のリスト</h3>
+        <p>追加費用につながりやすい点、曖昧な記載、不足している情報を、優先度と理由つきで示します。</p>
       </div>
       <div class="step s3">
-        <span class="num">03</span>
-        <h3>その場で結果を確認</h3>
-        <p>基本診断はその場で無料表示。詳細な項目別分析や保存は、必要な時だけ追加できます。</p>
+        <h3>開発会社への質問リスト</h3>
+        <p>メールや打ち合わせで、そのまま使える文章でまとめます。</p>
       </div>
+    </div>
+
+    <div class="viewpoints">
+      <h3>確認する7つの観点</h3>
+      <ul>
+        <li>対象範囲</li>
+        <li>工数・単価・数量・小計<small>（記載がある場合）</small></li>
+        <li>見積条件・除外事項</li>
+        <li>テスト・受入</li>
+        <li>保守・継続費用</li>
+        <li>変更・追加費用</li>
+        <li>支払い・納期の前提</li>
+      </ul>
+      <p>見積書から読み取れないことは「不明」と記載します。金額が高いか安いかの断定、契約の法的な評価、開発の成功や費用削減の保証はしません。</p>
     </div>
   </div>
 </section>
 
-<section class="demo" id="demo">
+<section class="sample" id="sample">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow"><span class="dot"></span>サンプルを見る</div>
-      <h2>診断結果のサンプル</h2>
-      <p>AIがどんな指摘をするのか、実際の画面イメージでご確認いただけます。サービスは現在準備中です。</p>
+      <div class="eyebrow">レポート見本</div>
+      <h2 id="sampleTitle">このような形で指摘と質問をお届けします</h2>
     </div>
 
-    <div class="sample-area show" id="sampleArea">
+    <div class="report">
+      <p class="report-notice">以下は説明用に作成した架空の例です。実際の案件および市場価格の評価ではありません。</p>
 
-      <div class="result-panel">
-        <div class="result-head">
-          <div class="fname">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/></svg>
-            御見積書_2026_v3.pdf（サンプル）
-          </div>
-          <div class="score">相場比 +18%</div>
-        </div>
-        <div class="result-body">
-          <div class="result-item">
-            <div class="ri-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4m0 4h.01M10.3 3.86L2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z" stroke="#7A4C09" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="ri-text"><b>「開発工数一式」の内訳記載なし。</b>根拠（人月・単価）の開示をベンダーに求めることができます。</div>
-          </div>
-          <div class="result-item">
-            <div class="ri-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4m0 4h.01M10.3 3.86L2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z" stroke="#7A4C09" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="ri-text"><b>保守運用費の作業範囲が未記載。</b>月額に何が含まれるか（バグ修正・監視・改修の範囲）の確認を推奨します。</div>
-          </div>
-          <div class="result-item">
-            <div class="ri-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4m0 4h.01M10.3 3.86L2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z" stroke="#7A4C09" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="ri-text"><b>総額は類似規模案件の中央値より約18%高め。</b>詳細プランでは項目別の乖離幅を確認できます。</div>
-          </div>
-        </div>
-        <div class="result-note">これはサンプル表示です。実際の診断結果は、アップロードいただいた見積書の内容に応じて変わります。</div>
-      </div>
+      <h3>1. 見積構成の要約</h3>
+      <dl class="report-sum">
+        <div><dt>初期費用</dt><dd>1,040万円<small>要件定義 240万円＋開発 680万円＋テスト 120万円</small></dd></div>
+        <div><dt>月額保守</dt><dd>35万円／月<small>初期費用には含まれません</small></dd></div>
+      </dl>
+      <p class="report-small">金額はすべて税別の架空の例です。本サービスの料金とは関係ありません。</p>
 
-      <div class="reg-block">
-        <div class="reg-block-head">
-          <div class="reg-block-title">この診断、実際に使ってみたいですか？</div>
-          <p>リリース時に真っ先にご案内します。先行登録は30秒で完了します。</p>
-        </div>
+      <h3>2. 確認が必要な項目と質問</h3>
+      <table class="report-table">
+        <thead>
+          <tr><th scope="col">優先度</th><th scope="col">見積書の記載</th><th scope="col">確認する理由</th><th scope="col">開発会社への質問</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="優先度"><span class="prio high">高</span></td>
+            <td data-label="見積書の記載">開発一式 680万円</td>
+            <td data-label="確認する理由">対象機能・除外範囲が不明</td>
+            <td data-label="開発会社への質問">対象機能一覧と除外範囲を提示できますか？</td>
+          </tr>
+          <tr>
+            <td data-label="優先度"><span class="prio high">高</span></td>
+            <td data-label="見積書の記載">テスト 120万円</td>
+            <td data-label="確認する理由">受入基準と修正範囲が不明</td>
+            <td data-label="開発会社への質問">受入条件と修正対応範囲は何ですか？</td>
+          </tr>
+          <tr>
+            <td data-label="優先度"><span class="prio mid">中</span></td>
+            <td data-label="見積書の記載">月額保守 35万円</td>
+            <td data-label="確認する理由">対応時間・追加料金条件が不明</td>
+            <td data-label="開発会社への質問">月額内の作業、時間上限、追加単価は何ですか？</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <form class="reg-form" id="regForm">
-          <div class="form-row">
-            <label for="email">メールアドレス<span class="req-badge">必須</span></label>
-            <input type="email" id="email" name="email" placeholder="you@company.co.jp" required>
-          </div>
-          <div class="form-row">
-            <label for="company">会社名<span class="opt-badge">任意</span></label>
-            <input type="text" id="company" name="company" placeholder="株式会社〇〇">
-          </div>
-          <div class="form-row">
-            <label for="pain">今、見積もりで困っていること<span class="opt-badge">任意</span></label>
-            <textarea id="pain" name="pain" rows="3" placeholder="例：一式表記が多く内訳が分からない、相見積もりを取る時間がない　など"></textarea>
-          </div>
-          <button type="submit" class="btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h14m0 0l-6-6m6 6l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            使ってみる（先行登録）
-          </button>
-          <p class="form-note">登録情報はリリースのご案内以外の目的では使用しません。</p>
-        </form>
-
-        <div class="form-thanks" id="formThanks">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#7FB2D6" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#7FB2D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="ft-title">先行登録ありがとうございます</div>
-          <div class="ft-sub">正式リリース時に、真っ先にご案内します。</div>
-        </div>
-      </div>
-
+      <h3>3. 評価できなかった点</h3>
+      <p class="report-text">この見積書だけでは、金額が高いか安いかは判断できません。判断には、機能一覧などの仕様や、工数の根拠となる資料が必要です。</p>
     </div>
   </div>
 </section>
 
-<section id="pricing">
+<section class="flow" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">ご利用の流れ</div>
+      <h2>お申し込みから納品まで</h2>
+    </div>
+    <ol class="flow-list">
+      <li><h3>お申し込み</h3><p>フォームから送信します。この時点では決済されません。</p></li>
+      <li><h3>受付条件の確認とお支払い</h3><p>内容を確認し、お支払い用のURL（Stripe）をメールでお送りします。お受けできない場合は、お支払いの前にお知らせします。</p></li>
+      <li><h3>見積書のご提出</h3><p>お支払いの確認後、お客様専用の共有フォルダをご案内します。会社名や個人名などは伏せてご提出ください。</p></li>
+      <li><h3>レビューと納品</h3><p>AIの分析結果を担当者が見積書と照らし合わせて確認し、PDFでお届けします。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">料金</div>
-      <h2>まずは無料で。必要な分だけ詳しく。</h2>
-      <p>基本診断はいつでも無料。保存や項目別の詳細分析が必要な時だけ追加してください。</p>
+      <h2>プランは1つだけです</h2>
     </div>
-    <div class="price-grid">
-      <div class="price-card plain">
-        <h3>無料診断</h3>
-        <div class="price">¥0</div>
-        <div class="desc">リリース後、登録不要でその場で確認できます</div>
-        <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>相場との位置づけ（概要）</li>
-          <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>記載漏れ・説明不足リスクの警告</li>
-          <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>登録不要<span class="opt-badge">任意</span></li>
-        </ul>
-        <a href="#demo" class="btn-primary">サンプルを見る</a>
-      </div>
-      <div class="price-card featured">
-        <h3>詳細プラン</h3>
-        <div class="price">¥3,980<span>/件</span></div>
-        <div class="desc">案件ごとの都度課金。サブスクではありません</div>
-        <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>項目別の詳細な相場比較</li>
-          <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ベンダーへの確認事項リスト</li>
-          <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>診断結果の保存・共有<span class="req-badge">要登録</span></li>
-        </ul>
-        <a href="#demo" class="btn-primary">サンプルを見る</a>
-      </div>
+    <div class="price-card single">
+      <h3>見積レビュー</h3>
+      <div class="price">9,800円<span>（税込）／1件</span></div>
+      <dl class="terms">
+        <div><dt>対象</dt><dd>1プロジェクトの見積書1点（PDF、15ページ以内）</dd></div>
+        <div><dt>納品物</dt><dd>レビューレポート（PDF）</dd></div>
+        <div><dt>納期</dt><dd>お支払いと見積書の受領を確認してから2営業日以内<small>土日祝日、年末年始、夏季休業期間を除きます</small></dd></div>
+        <div><dt>お支払い</dt><dd>クレジットカード（Stripe）</dd></div>
+        <div><dt>返金</dt><dd>レビュー着手前のキャンセルと、当社の都合で提供できない場合は全額返金します<small>着手後および納品後の、お客様のご都合による返金はお受けできません</small></dd></div>
+      </dl>
+      <a href="#apply" class="btn-primary">9,800円の見積レビューを申し込む</a>
     </div>
   </div>
 </section>
 
-<section class="final-cta">
+<section class="faq" id="faq">
   <div class="wrap">
-    <h2>その見積もり、承認する前に。</h2>
-    <p>リリース時に真っ先にご案内します。今のうちに先行登録を。</p>
-    <a href="#demo" class="btn-primary">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 18v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      診断結果サンプルを見る
-    </a>
+    <div class="section-head">
+      <div class="eyebrow">よくある質問</div>
+      <h2>お申し込みの前に</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>どのような見積書が対象ですか？</summary><p>システムやアプリの開発について、開発会社から受け取った見積書が対象です。PDFで1点、15ページ以内のものに限ります。Excelなどの見積書は、PDFに変換してご提出ください。見積書をまだお持ちでない場合は、お受けできません。</p></details>
+      <details><summary>複数の見積書を比較してもらえますか？</summary><p>今回のプランでは、見積書1点のレビューのみをお受けしています。</p></details>
+      <details><summary>金額が高いか安いかを教えてもらえますか？</summary><p>断定はしません。適正な価格は仕様や前提条件によって変わり、見積書だけでは判断できないためです。その代わり、判断に必要な情報と、開発会社への質問をお伝えします。</p></details>
+      <details><summary>9,800円のほかに費用はかかりますか？</summary><p>かかりません。対象範囲を超える場合は、お支払いの前にお知らせします。無断で追加料金を請求することはありません。</p></details>
+      <details><summary>見積書の情報はどのように扱われますか？</summary><p>お客様専用の、アクセスを制限したGoogle ドライブのフォルダでお預かりし、納品から30日後に削除します。分析には外部のAIサービスを使用するため、会社名や個人名などは伏せてご提出ください。開発会社と秘密保持の取り決めがある場合は、第三者に見せてよいかを事前にご確認ください。</p></details>
+      <details><summary>申し込むとすぐに決済されますか？</summary><p>いいえ。受付条件を確認した後に、お支払い用のURLをメールでお送りします。お支払いをもって正式なご依頼となります。</p></details>
+      <details><summary>開発会社の紹介もしてもらえますか？</summary><p>いいえ。特定の開発会社の紹介や推奨、発注の代行、見積書の作成はしていません。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="apply">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>お申し込み</div>
+      <h2>見積レビューを申し込む</h2>
+      <p>1件 9,800円（税込）。内容を確認後、お支払い方法をメールでご案内します。お申し込みの時点では決済されません。</p>
+    </div>
+
+    <form class="reg-form" id="regForm">
+      <input type="hidden" name="_subject" value="【ミツモリスト】有料見積レビューの申込み">
+      <input type="hidden" name="form_type" value="paid_review">
+      <input type="hidden" name="price" value="9800円（税込）">
+      <div class="form-row">
+        <label for="email">メールアドレス<span class="req-badge">必須</span></label>
+        <input type="email" id="email" name="email" placeholder="you@company.co.jp" autocomplete="email" required>
+      </div>
+      <div class="form-row">
+        <label for="quoteStatus">見積書の有無<span class="req-badge">必須</span></label>
+        <select id="quoteStatus" name="quote_status" required aria-describedby="quoteStatusNote">
+          <option value="">選択してください</option>
+          <option value="取得済み">受け取っている</option>
+          <option value="未取得" data-out="見積書を受け取ってからお申し込みください。">まだ受け取っていない</option>
+        </select>
+        <p class="out-note" id="quoteStatusNote" role="status"></p>
+      </div>
+      <div class="form-row">
+        <label for="projectType">開発の種類<span class="req-badge">必須</span></label>
+        <select id="projectType" name="project_type" required>
+          <option value="">選択してください</option>
+          <option>業務システム</option>
+          <option>Webサービス・Webサイト</option>
+          <option>スマートフォンアプリ</option>
+          <option>その他のシステム開発</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="quoteFormat">見積書の形式<span class="req-badge">必須</span></label>
+        <select id="quoteFormat" name="quote_format" required>
+          <option value="">選択してください</option>
+          <option>PDF</option>
+          <option value="PDF以外（PDFに変換して提出）">PDF以外（PDFに変換して提出できる）</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="pageCount">見積書のページ数<span class="req-badge">必須</span></label>
+        <select id="pageCount" name="page_count" required aria-describedby="pageCountNote">
+          <option value="">選択してください</option>
+          <option>1〜5ページ</option>
+          <option>6〜15ページ</option>
+          <option value="16ページ以上" data-out="現在お受けできるのは15ページ以内の見積書です。">16ページ以上</option>
+        </select>
+        <p class="out-note" id="pageCountNote" role="status"></p>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" name="agree_price" value="同意" required>
+        <span>9,800円（税込）の有料サービスへの申込みであることを確認し、<a href="#pricing">提供条件・返金条件</a>と<a href="https://company.p1st.app/terms/" target="_blank" rel="noopener">利用規約</a>に同意します</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" name="agree_privacy" value="同意" required>
+        <span><a href="https://company.p1st.app/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>と、見積書の分析に外部のAIサービスを使用することに同意します</span>
+      </label>
+      <button type="submit" class="btn-primary">9,800円の見積レビューを申し込む</button>
+      <p class="form-error" id="formError" role="alert"></p>
+      <p class="form-note">見積書や機密情報は、このフォームでは送らないでください。提出方法は、お支払いの確認後にご案内します。</p>
+    </form>
+
+    <div class="form-thanks" id="formThanks" role="status" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#7FB2D6" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#7FB2D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="ft-title">お申し込みを受け付けました</div>
+      <div class="ft-sub">内容を確認後、お支払い方法等をご案内します。<br>現時点では決済されていません。</div>
+    </div>
   </div>
 </section>
 
@@ -726,13 +771,27 @@
 <script>
   const regForm = document.getElementById('regForm');
   const formThanks = document.getElementById('formThanks');
+  const formError = document.getElementById('formError');
+
+  // Options marked data-out are outside the service's scope: explain it and block the submission.
+  regForm.querySelectorAll('select').forEach(function(sel){
+    const note = document.getElementById(sel.id + 'Note');
+    if (!note) return;
+    sel.addEventListener('change', function(){
+      const msg = sel.selectedOptions[0].dataset.out || '';
+      sel.setCustomValidity(msg);
+      note.textContent = msg;
+    });
+  });
 
   regForm.addEventListener('submit', function(e){
     e.preventDefault();
     const btn = regForm.querySelector('.btn-primary');
+    if (btn.disabled) return;
     const originalHTML = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = '送信中...';
+    formError.textContent = '';
 
     fetch('https://formspree.io/f/xqereyqg', {
       method: 'POST',
@@ -744,14 +803,25 @@
         regForm.classList.add('hide');
         formThanks.classList.add('show');
         formThanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        formThanks.focus({ preventScroll: true });
         gtag('event', 'generate_lead', { 'service_name': 'mitsumorist' });
       })
       .catch(function(){
-        alert('送信に失敗しました。時間をおいて再度お試しください。');
+        formError.textContent = '送信に失敗しました。入力内容は残っています。時間をおいて、もう一度ボタンを押してください。';
         btn.disabled = false;
         btn.innerHTML = originalHTML;
       });
   });
+
+  // sample_view: the sample report's heading came into view (once per page view).
+  if ('IntersectionObserver' in window) {
+    const sampleObserver = new IntersectionObserver(function(entries){
+      if (!entries.some(function(en){ return en.isIntersecting; })) return;
+      sampleObserver.disconnect();
+      gtag('event', 'sample_view', { 'lp': 'mitsumorist' });
+    }, { threshold: 0.5 });
+    sampleObserver.observe(document.getElementById('sampleTitle'));
+  }
 </script>
 
 </body>
