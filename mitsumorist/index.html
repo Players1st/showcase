@@ -411,6 +411,13 @@
   .faq-list summary{ cursor:pointer; font-size:15.5px; font-weight:700; color: var(--navy-950); padding:18px 4px; }
   .faq-list p{ font-size:14.5px; color: var(--ink-soft); margin:0; padding:0 4px 20px; }
 
+  .ask{ max-width:800px; margin-top:28px; font-size:14.5px; }
+  .ask p{ margin:0; }
+  .ask b{ color: var(--navy-950); margin-right:8px; }
+  .ask a{ display:inline-block; color: var(--navy-700); font-weight:700; }
+  .ask .ask-note{ font-size:13px; color: var(--ink-soft); margin-top:6px; }
+  .ask-apply{ max-width:520px; margin:20px 0 0; font-size:13.5px; color: rgba(255,255,255,0.8); }
+
   .form-row select{ width:100%; font-family:inherit; font-size:16px; color: var(--ink); padding:11px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:#fff; }
   .form-row input{ font-size:16px; }
   .form-row select:focus{ outline:2px solid #7FB2D6; outline-offset:1px; }
@@ -680,6 +687,10 @@
       <details><summary>申し込むとすぐに決済されますか？</summary><p>いいえ。受付条件を確認した後に、お支払い用のURLをメールでお送りします。お支払いをもって正式なご依頼となります。</p></details>
       <details><summary>開発会社の紹介もしてもらえますか？</summary><p>いいえ。特定の開発会社の紹介や推奨、発注の代行、見積書の作成はしていません。</p></details>
     </div>
+    <div class="ask">
+      <p><b>解決しないことがあれば、お申し込みの前にお気軽にご質問ください。</b><a href="https://company.p1st.app/#contact" target="_blank" rel="noopener">質問する（運営会社のお問い合わせフォーム）</a></p>
+      <p class="ask-note">メッセージに「ミツモリストについて」とお書き添えください。見積書や機密情報は送らないでください。見積書の内容についての個別の回答は、有料レビューで承ります。</p>
+    </div>
   </div>
 </section>
 
@@ -748,6 +759,7 @@
       <p class="form-error" id="formError" role="alert"></p>
       <p class="form-note">見積書や機密情報は、このフォームでは送らないでください。提出方法は、お支払いの確認後にご案内します。</p>
     </form>
+    <p class="ask-apply">お申し込み前のご質問は<a href="https://company.p1st.app/#contact" target="_blank" rel="noopener">お問い合わせフォーム</a>へどうぞ。ご質問だけでも構いません。<br>「ミツモリストについて」とお書き添えのうえ、見積書や機密情報は送らないでください。</p>
 
     <div class="form-thanks" id="formThanks" role="status" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#7FB2D6" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#7FB2D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
