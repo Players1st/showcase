@@ -1,5 +1,6 @@
 // GA4 funnel events shared by every LP (#152).
 //   cta_click   – a link/button that scrolls to the signup form was clicked
+//                 (plus `placement` when the link has a data-placement attribute)
 //   form_start  – first focus on a signup field (once per page view)
 //   form_submit – Formspree accepted a submission (response.ok)
 //   scroll_75   – 75% of the page was reached (once per page view)
@@ -11,8 +12,11 @@
   if (parts.length && /\.html?$/.test(parts[parts.length - 1])) parts.pop();
   var LP = parts.length ? parts[parts.length - 1] : 'top';
 
-  function send(name) {
-    if (typeof window.gtag === 'function') window.gtag('event', name, { lp: LP });
+  function send(name, placement) {
+    if (typeof window.gtag !== 'function') return;
+    var params = { lp: LP };
+    if (placement) params.placement = placement;
+    window.gtag('event', name, params);
   }
 
   // The signup area is whatever contains the email field: a <form> on most LPs,
@@ -34,7 +38,10 @@
 
   document.addEventListener('click', function (e) {
     var id = scrollTargetId(e.target);
-    if (id && isSignupArea(document.getElementById(id))) send('cta_click');
+    if (id && isSignupArea(document.getElementById(id))) {
+      var placed = e.target.closest('[data-placement]');
+      send('cta_click', placed && placed.getAttribute('data-placement'));
+    }
   }, true);
 
   var started = false;
